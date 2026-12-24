@@ -197,6 +197,7 @@ textarea.c{resize:none;display:block;field-sizing:content;max-height:230px}
 </style>
 <dialog id="dt" tabindex="-1" aria-label="La acción"></dialog>
 
+<script>if(location.protocol==="http:"&&location.hostname!=="localhost")location.replace("https:"+location.href.slice(5));</script>
 <script>{
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),de=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
