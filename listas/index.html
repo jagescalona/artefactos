@@ -52,17 +52,32 @@ button,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;ba
 #an{display:flex;gap:8px;padding:10px 16px;border-top:2px solid var(--ink)}
 #an input{flex:1 1 0;height:52px;padding:0 12px;border:3px solid var(--ink);background:var(--bg)}#an button{height:52px;padding:0 18px;background:var(--P);color:#fff;font-weight:700}
 ::placeholder{color:var(--sub);opacity:1}
-#com nav{display:grid;grid-template-columns:1fr 1fr;font-size:23px;font-weight:700}#com nav a{height:56px;display:grid;place-items:center;text-decoration:none;color:inherit;background:var(--field)}#com nav [aria-current]{background:var(--ink);color:var(--bg)}
+#com nav{display:grid;grid-template-columns:repeat(3,1fr);font-size:23px;font-weight:700}#com nav a{position:relative;height:56px;display:grid;place-items:center;text-decoration:none;color:inherit;background:var(--field)}#com nav [aria-current]{background:var(--ink);color:var(--bg)}
+/* La libreta de los niños: rayas cada 46 px, el margen rojo y el check a la izquierda; las rayas se deslizan con las notas */
+#com.kn header{background:#a9cdf0}
+#ni{flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(90deg,transparent 58px,#e58b8b 58px 60px,transparent 60px) local,repeating-linear-gradient(transparent 0 44px,#a9c3e6 44px 46px) local,var(--bg);padding-bottom:46px}
+.kf{display:grid;grid-template-columns:58px minmax(0,1fr) 40px;min-height:46px}.kf>button{min-height:46px}
+.kf .ck{display:grid;place-items:center;align-self:start;height:46px}.kf .ck i{width:28px;height:28px}
+.kf .kt{font-size:25px;line-height:46px;text-align:start;padding:5px 4px 0 12px;margin-bottom:-5px;overflow-wrap:anywhere;white-space:pre-line}
+.kf>b{width:26px;height:26px;margin:11px 0 0 6px;display:grid;place-items:center;font-size:17px;background:var(--c);color:var(--t)}
+.kf.he2{color:var(--sub)}.he2 .kt{text-decoration:line-through}.he2 .ck i{background:var(--ink);color:var(--bg)}.he2 .ck svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3.4}.kf.he2>b{opacity:.55}
+#ni .va{padding:0 16px 0 72px;line-height:46px}
+#kn{display:flex;gap:8px;padding:10px 16px;border-top:2px solid var(--ink)}#kn input{flex:1 1 0;height:52px;padding:0 12px;border:3px solid var(--ink);background:var(--bg)}#kn button{height:52px;padding:0 18px;background:var(--P);color:#fff;font-weight:700}
+/* Lo nuevo del otro, sin ver todavía */
+[data-nu]::after{content:attr(data-nu);position:absolute;top:3px;right:2px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#d6231a;color:#fff;font-size:17px;line-height:24px;text-align:center}
 </style>
 <div id="com">
-  <header><h1>Compra</h1><b id="ho">00:00</b><button class="b" id="bs" data-a="sup" aria-pressed="false" aria-label="Estoy en el súper">Súper</button></header>
+  <header><h1 id="ti">Compra</h1><b id="ho">00:00</b><button class="b" id="bs" data-a="sup" aria-pressed="false" aria-label="Estoy en el súper">Súper</button></header>
   <div id="ins" class="av2" hidden><span>Ponla en tu pantalla de inicio</span><button class="b n" data-a="insta">Instalar</button></div>
+  <div id="avi" class="av2" hidden><span>Una marca en el icono cuando haya algo nuevo</span><button class="b n" data-a="avisos">Activar</button></div>
   <div id="es" role="status" hidden></div>
   <section id="con" hidden><h2>Este móvil no está conectado</h2><p>Abre aquí el enlace de conexión. Si ya lo tienes copiado, pégalo:</p><input class="c" id="pe" aria-label="Enlace de conexión" autocomplete="off"><button class="b n" data-a="pega">Conectar</button><p id="cot" role="status"></p></section>
   <main id="li"></main>
   <div id="su" aria-label="De lo de siempre"></div>
   <form id="an"><input id="que" aria-label="Qué falta" placeholder="Leche, 6 huevos y 2 de pan" autocomplete="off" enterkeyhint="send"><button>Añadir</button></form>
-  <nav aria-label="Pantallas"><a href="#compra" aria-current="page">Compra</a><a href="#semanas">Semanas</a></nav>
+  <main id="ni" hidden></main>
+  <form id="kn" hidden><input id="kq" aria-label="Nota nueva de los niños" placeholder="Nota nueva" autocomplete="off" enterkeyhint="send"><button>Añadir</button></form>
+  <nav aria-label="Pantallas"><a href="#compra">Compra</a><a href="#semanas">Semanas</a><a href="#ninos">Niños</a></nav>
 </div>
 
 <style>
@@ -80,10 +95,10 @@ button,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;ba
 .p{--c:var(--P);--t:#fff}.m{--c:var(--M);--t:#101820}
 .pas .nt{background:none;color:inherit}.pas .dn{color:var(--sub)}
 .mas{position:relative;z-index:1;font-size:16px;font-weight:600;text-align:start;padding:2px 6px;min-height:26px}
-#lado{display:grid;grid-template-rows:1fr 1fr;gap:5px}#lado>*{display:grid;place-content:center;justify-items:center;gap:4px;font-size:18px;font-weight:700;line-height:1;text-align:center;text-decoration:none}
+#lado{display:grid;grid-template-rows:1.25fr 1fr 1fr;gap:5px}#lado>*{position:relative;display:grid;place-content:center;justify-items:center;gap:4px;font-size:18px;font-weight:700;line-height:1;text-align:center;text-decoration:none}
 #lado a{background:var(--field);color:inherit}#lado button{background:var(--ink);color:var(--bg)}#lado svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<div id="sem" hidden><div id="dias"></div><div id="lado"><button data-a="lejos" id="bl"></button><a href="#compra"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 6h5l5 20h17l4-14H11"/><circle cx="16" cy="33" r="2"/><circle cx="29" cy="33" r="2"/></svg>Compra</a></div></div>
+<div id="sem" hidden><div id="dias"></div><div id="lado"><button data-a="lejos" id="bl"></button><a href="#compra"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 6h5l5 20h17l4-14H11"/><circle cx="16" cy="33" r="2"/><circle cx="29" cy="33" r="2"/></svg>Compra</a><a href="#ninos"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 5h23v30H9zM15 5v30M20 14h7M20 21h7"/></svg>Niños</a></div></div>
 
 <style>
 dialog{margin:auto auto 0;width:100%;max-width:600px;max-height:96%;border:0;border-top:6px solid var(--ink);padding:16px 16px 18px;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
@@ -129,10 +144,10 @@ const lunes = () => { const h = new Date(); h.setHours(12, 0, 0, 0); return mas(
 /* K: la llave de este móvil. B: lo último que dijo la Sheet. Q: los cambios por mandar. S: lo que se ve, B con Q encima */
 const KEY = 'listas-2', lim = (x) => JSON.parse(JSON.stringify(x));
 let G; try { G = JSON.parse(localStorage.getItem(KEY)); } catch { }
-let { K = null, B = { L: [], N: [] }, Q = [], f: hue = '', txt = '' } = G || {}, S, rev = null, yo = K?.w || 'P';
-const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify({ K, B, Q, f: hue, txt })); } catch { } };
+let { K = null, B = { L: [], N: [] }, Q = [], f: hue = '', txt = '', kx = '', nu = {}, V = [] } = G || {}, tab = 'compra', S, rev = null, yo = K?.w || 'P';
+const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify({ K, B, Q, f: hue, txt, kx, nu, V })); } catch { } };
 function aplica(s, a) { const x = s[a.t].find((i) => i.id === a.id); if (x) Object.assign(x, a.c); else if (a.c.n || a.c.t) s[a.t].push({ id: a.id, ...a.c }); }
-function rehaz() { S = lim(B); for (const a of Q) aplica(S, a); S.L.sort((a, b) => a.o - b.o); }
+function rehaz() { S = lim(B); S.K = S.K || []; for (const a of Q) aplica(S, a); S.L.sort((a, b) => a.o - b.o); }
 rehaz();
 /* Todo cambio pasa por aquí: se ve ya, entra en la cola y la Sheet lo recibe después */
 function manda(t, id, c) {
@@ -157,7 +172,7 @@ function pinta() {
   $('#li').innerHTML = (f.length ? (sup && no.length ? si.map(fila).join('') + '<div class="he"><h2>Solo si hay oferta</h2></div>' + no.map(fila).join('') : f.map(fila).join('')) : `<p class="va">${c.length ? 'Ya está todo en el carro.' : 'No falta nada. Escribe abajo lo que haga falta.'}</p>`)
     + (c.length ? '<div class="he"><h2>En el carro</h2><button class="b n" data-a="fin">Compra terminada</button></div>' + c.map((i) => `<div class="f ca" data-id="${i.id}"><button class="ck" data-a="ck" aria-label="Devolver a la lista: ${esc(i.n)}"><i>${VI}</i></button><span>${con(i)}</span></div>`).join('') : '')
     + (!sup ? '<div class="he lin"><h2>Lo de siempre</h2><button class="b n" data-a="siem" aria-label="Poner o quitar en lo de siempre" style="width:52px;padding:0;font-size:32px;line-height:1">+</button></div><div class="sie">' + h.map((i) => `<button data-a="vu" data-id="${i.id}">${con(i)}</button>`).join('') + '</div>' + (K ? '<button class="otro" data-a="otro">Poner la app en otro móvil</button>' : '') : '');
-  nuevo = [];
+  ninos(); nuevo = [];
   const b = $('#bs'); b.textContent = sup ? 'Salir' : 'Súper'; b.setAttribute('aria-label', sup ? 'Salir del súper' : 'Estoy en el súper'); b.setAttribute('aria-pressed', sup); b.classList.toggle('n', sup); estado(); sugiere();
 }
 function sugiere() {
@@ -214,6 +229,18 @@ function ficha(id, vuelta) {
 }
 function fic() { const v = F.ic === null ? icono($('#fn').value) : F.ic; $('#fi').textContent = v || 'ninguno'; if (!$('#fg').hidden) $('#fg').innerHTML = `<button type="button" data-a="pic" data-k="" aria-pressed="${!v}" aria-label="Sin icono" style="font-size:16px">sin</button>` + ICONOS.map((e) => `<button type="button" data-a="pic" data-k="${e}" aria-pressed="${e === v}">${e}</button>`).join(''); }
 
+/* La libreta: las activas y, debajo, las tachadas; en las dos, la última arriba */
+function ninos() {
+  const f = (i) => `<div class="kf${i.h ? ' he2' : ''}${nuevo.includes(i.id) ? ' on' : ''}" data-id="${i.id}"><button class="ck" data-a="kc" aria-pressed="${!!i.h}" aria-label="${i.h ? 'Recuperar' : 'Tachar'}: ${esc(i.t)}"><i>${i.h ? VI : ''}</i></button><button class="kt" data-a="ke">${esc(i.t)}</button><b class="${cl(i)}" aria-label="${i.w === 'M' ? 'María' : 'Pepon'}">${i.w}</b></div>`;
+  const O = [...S.K].sort((a, b) => b.o - a.o), y = $('#ni').scrollTop;
+  $('#ni').innerHTML = O.filter((i) => !i.h).map(f).join('') + O.filter((i) => i.h).map(f).join('') || '<p class="va">Nada apuntado</p>'; $('#ni').scrollTop = y;
+}
+function notaK(id) {
+  const i = S.K.find((x) => x.id === id); F = { id, w: i.w };
+  abre(`<h2>Cambiar la nota</h2><form id="ff"><label for="kz">Nota<textarea class="c" id="kz" rows="4" style="height:auto;padding:10px 12px;resize:none;font-family:inherit;font-weight:500;color:inherit;border-radius:0">${esc(i.t)}</textarea></label><div class="qu" role="group" aria-label="De quién es"><button type="button" class="p" data-a="qn" data-k="P" aria-pressed="${i.w === 'P'}">Pepon</button><button type="button" class="m" data-a="qn" data-k="M" aria-pressed="${i.w === 'M'}">María</button></div><div class="bo"><button class="n">Guardar</button></div></form>`);
+  $('#ff').onsubmit = (e) => { e.preventDefault(); const t = $('#kz').value.trim(); if (!t) return $('#kz').focus(); manda('K', id, { t: may(t), w: F.w }); D.close(); };
+}
+
 /* Las semanas */
 function pascua(a) { const g = a % 19, c = a / 100 | 0, h = (c - (c / 4 | 0) - ((8 * c + 13) / 25 | 0) + 19 * g + 15) % 30, i = h - (h / 28 | 0) * (1 - (29 / (h + 1) | 0) * ((21 - g) / 11 | 0)), j = (a + (a / 4 | 0) + i + 2 - c + (c / 4 | 0)) % 7, l = i - j, m = 3 + ((l + 40) / 44 | 0); return new Date(a, m - 1, l + 28 - 31 * (m / 4 | 0), 12); }
 const FIJAS = { '01-01': 'Año Nuevo', '01-06': 'Reyes', '02-28': 'Andalucía', '05-01': 'Trabajo', '08-15': 'Asunción', '10-12': 'Pilar', '11-01': 'Santos', '12-06': 'Constitución', '12-08': 'Inmaculada', '12-25': 'Navidad' };
@@ -240,6 +267,7 @@ function nota(n, tit, abajo = '') {
 /* Los toques */
 const HAZ = {
   ck(id) { const i = X(id); manda('L', id, i.e === 'f' ? { e: 'c', o: ulti() } : { e: 'f' }); pinta(); },
+  kc(id) { const i = S.K.find((x) => x.id === id); manda('K', id, { h: !i.h, o: ulti() }); ninos(); }, ke: notaK,
   of(id) { manda('L', id, { of: !X(id).of }); pinta(); }, q: numeros, ed: ficha,
   vu(id) { manda('L', id, { e: 'f', q: 1, o: ulti() }); nuevo = [id]; pinta(); },
   su(id) { const i = $('#que'), p = i.value.split(/(,|\sy\s)/), u = p.pop(), m = u.trim().match(/^(\d{1,3})\s/); manda('L', id, { e: 'f', q: m ? +m[1] : 1, o: ulti() }); nuevo = [id]; p.pop(); i.value = p.join('') ? p.join('') + ', ' : ''; txt = i.value; guarda(); pinta(); baja(); i.focus(); },
@@ -257,6 +285,8 @@ const HAZ = {
 };
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) HAZ[b.dataset.a](b.dataset.id || b.closest('[data-id]')?.dataset.id, b.dataset.k, b); });
 $('#que').value = txt; $('#que').oninput = (e) => { txt = e.target.value; guarda(); sugiere(); };
+$('#kq').value = kx; $('#kq').oninput = (e) => { kx = e.target.value; guarda(); };
+$('#kn').onsubmit = (e) => { e.preventDefault(); const i = $('#kq'), t = i.value.trim(); if (!t) return i.focus(); const id = nid(); manda('K', id, { t: may(t), h: false, w: yo, o: ulti() }); i.value = kx = ''; guarda(); nuevo = [id]; pinta(); $('#ni').scrollTop = 0; };
 $('#an').onsubmit = (e) => { e.preventDefault(); const i = $('#que'); if (!i.value.trim()) return i.focus(); anade(i.value); i.value = txt = ''; guarda(); pinta(); baja(); };
 /* La unión con la Sheet: una llamada lleva la cola y trae las listas. Cada 8 s con la app a la vista; cada minuto si nadie la toca */
 let oc = false, tt = 0, falla = 0, toque = Date.now();
@@ -264,22 +294,25 @@ const pronto = (ms) => { clearTimeout(tt); if (K) tt = setTimeout(sinc, ms); };
 async function llama(x, u, ms = 40000) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(API(u), { method: 'POST', body: JSON.stringify(x), credentials: 'omit', redirect: 'follow', signal: c.signal }); return JSON.parse(await r.text()); } finally { clearTimeout(t); } }
 async function sinc() {
   if (!K || oc) return; clearTimeout(tt); oc = true;
+  let vi = [];
   try {
-    const r = await llama({ token: K.t, q: Q.slice(0, 60), f: hue }, K.u);
+    const r = await llama({ token: K.t, q: Q.slice(0, 60), f: hue, visto: (vi = [...V]) }, K.u);
     if (r.conectar) K = null; else if (!r.ok) throw new Error(r.error || 'sin respuesta');
-    else { const h = new Set(r.hechos); if (h.size) { for (const a of Q) if (h.has(a.i)) aplica(B, a); Q = Q.filter((a) => !h.has(a.i)); } if (r.s) B = r.s; hue = r.f; }
+    else { const h = new Set(r.hechos); if (h.size) { for (const a of Q) if (h.has(a.i)) aplica(B, a); Q = Q.filter((a) => !h.has(a.i)); } if (r.s) B = r.s; hue = r.f; V = V.filter((t) => !vi.includes(t)); nu = r.nu || {}; for (const t of V) delete nu[t]; }
     falla = 0; guarda();
     if (!D.open) { const a = JSON.stringify(S); rehaz(); if (JSON.stringify(S) !== a || !K) { const y = $('#li').scrollTop; pinta(); semanas(); $('#li').scrollTop = y; } }
   } catch { falla++; }
-  oc = false; estado(); pronto(Q.length && !falla ? 200 : falla ? Math.min(60000, 4000 * falla) : Date.now() - toque > 180000 ? 60000 : 8000);
+  oc = false; estado(); mirada(); pronto(Q.length && !falla ? 200 : falla ? Math.min(60000, 4000 * falla) : Date.now() - toque > 180000 ? 60000 : 8000);
 }
 function estado() {
-  const n = Q.length, e = $('#es'); $('#con').hidden = !!K; $('#li').hidden = $('#an').hidden = !K; if (sup) $('#an').hidden = true; $('#com nav').hidden = !K;
+  const n = Q.length, e = $('#es'), c = tab !== 'ninos'; $('#con').hidden = !!K; $('#com nav').hidden = !K;
+  $('#li').hidden = !K || !c; $('#an').hidden = !K || !c || sup; $('#su').hidden = !c; $('#ni').hidden = $('#kn').hidden = !K || c; $('#bs').hidden = !c; $('#ti').textContent = c ? 'Compra' : 'Niños'; $('#com').classList.toggle('kn', !c);
+  for (const x of document.querySelectorAll('nav a,#lado a')) { const h = x.hash.slice(1), k = nu[{ semanas: 'N', ninos: 'K' }[h]]; h === tab ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'); k ? x.dataset.nu = k : delete x.dataset.nu; }
   e.hidden = !K || falla < 2; e.textContent = n ? `Sin conexión: ${n} ${n === 1 ? 'cambio guardado' : 'cambios guardados'} en el móvil` : 'Sin conexión: se ve lo último que llegó';
 }
 async function conecta(h) {
   const m = /[#&]c=([a-f0-9]{32})&u=(AKfy[\w-]+)/.exec(h); if (!m) return 'Ese no es un enlace de conexión';
-  try { const r = await llama({ codigo: m[1] }, m[2]); if (!r.token) return r.error || 'La Sheet no ha contestado bien'; K = { u: m[2], t: r.token, w: r.w }; yo = r.w; hue = ''; B = { L: [], N: [] }; Q = []; rehaz(); guarda(); pinta(); estado(); sinc(); avisa('Conectado: este es el móvil de ' + (yo === 'M' ? 'María' : 'Pepon')); return ''; } catch { return 'No se ha podido conectar. Mira si hay internet y prueba otra vez'; }
+  try { const r = await llama({ codigo: m[1] }, m[2]); if (!r.token) return r.error || 'La Sheet no ha contestado bien'; K = { u: m[2], t: r.token, w: r.w }; yo = r.w; hue = ''; B = { L: [], N: [], K: [] }; Q = []; nu = {}; V = []; rehaz(); guarda(); pinta(); estado(); sinc(); apuntaAvisos(); avisa('Conectado: este es el móvil de ' + (yo === 'M' ? 'María' : 'Pepon')); return ''; } catch { return 'No se ha podido conectar. Mira si hay internet y prueba otra vez'; }
 }
 async function prueba(h) { const p = $('#cot'); p.textContent = 'Conectando…'; p.textContent = await conecta(h); }
 let ins = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ins = e; $('#ins').hidden = false; }); addEventListener('appinstalled', () => { $('#ins').hidden = true; });
@@ -288,13 +321,38 @@ HAZ.otro = () => abre('<h2>Poner la app en otro móvil</h2><p style="clear:both;
 HAZ.inv = async (i, k) => { const v = $('#iv'); v.textContent = 'Haciendo el enlace…'; try { const r = await llama({ token: K.t, invita: k }, K.u); if (!r.enlace) throw 0; F = { en: r.enlace }; v.innerHTML = '<button class="n" data-a="mada">Mandar el enlace</button>'; } catch { v.textContent = 'No ha salido. Mira si hay internet y prueba otra vez'; } };
 HAZ.mada = async () => { const t = 'La app de las listas de casa. Ábrelo en tu móvil: ' + F.en; try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); avisa('Enlace copiado'); D.close(); } } catch { } };
 addEventListener('pointerdown', () => { toque = Date.now(); }); addEventListener('online', () => pronto(100));
-const ruta = () => { const s = location.hash === '#semanas'; $('#sem').hidden = !s; $('#com').hidden = s; $('#av').hidden = true; if (s) semanas(); };
+/* Los avisos. El script toca al móvil del otro; sw.js pone la notificación, y Android marca el icono mientras siga ahí.
+   Al abrir la pestaña se quita en este móvil y se le dice a la Sheet que ya está visto */
+const SW = 'serviceWorker' in navigator && isSecureContext ? navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).catch(() => null) : Promise.resolve(null);
+function mirada() {
+  const t = { semanas: 'N', ninos: 'K' }[tab]; if (!K || !t || document.hidden) return;
+  SW.then((g) => g?.getNotifications?.({ tag: t }).then((l) => l.forEach((x) => x.close()))).catch(() => {});
+  if (nu[t]) { delete nu[t]; if (!V.includes(t)) V.push(t); guarda(); estado(); pronto(50); }
+  const n = (nu.N || 0) + (nu.K || 0); try { (n ? navigator.setAppBadge?.(n) : navigator.clearAppBadge?.())?.catch?.(() => {}); } catch { }
+}
+const puesta = () => matchMedia('(display-mode: standalone)').matches, AV = 'Notification' in window && 'PushManager' in window;
+async function apuntaAvisos(pide) {
+  $('#avi').hidden = true; if (!K || !AV || !puesta()) return;
+  if (!pide && Notification.permission === 'default') { $('#avi').hidden = false; return; }
+  if (pide && await Notification.requestPermission() !== 'granted') return avisa('Sin permiso no hay avisos. Se cambia en los ajustes del móvil, en las notificaciones de Listas');
+  if (Notification.permission !== 'granted') return;
+  try {
+    const g = await SW, c = await caches.open('llave-listas'); await c.put('llave', new Response(JSON.stringify({ u: API(K.u), t: K.t })));
+    let p = await g.pushManager.getSubscription();
+    if (!p) { const r = await llama({ token: K.t, clave: 1 }, K.u); p = await g.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: r.clave }); }
+    if (K.a !== p.endpoint) { const r = await llama({ token: K.t, aviso: p.endpoint }, K.u); if (!r.ok) throw 0; K.a = p.endpoint; guarda(); }
+    if (pide) avisa('Hecho: el icono avisará de lo nuevo en Semanas y en Niños');
+  } catch { if (pide) { avisa('No se han podido activar. Prueba otra vez en un rato'); $('#avi').hidden = false; } }
+}
+HAZ.avisos = () => apuntaAvisos(true);
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data?.ve) location.hash = e.data.ve; toque = Date.now(); pronto(50); });
+const ruta = () => { const h = location.hash.slice(1); tab = h === 'semanas' || h === 'ninos' ? h : 'compra'; const s = tab === 'semanas'; $('#sem').hidden = !s; $('#com').hidden = s; $('#av').hidden = true; if (s) semanas(); estado(); mirada(); };
 addEventListener('hashchange', ruta);
 let dia = iso(new Date()); const mira = () => { const d = iso(new Date()); if (d !== dia) { dia = d; semanas(); } }; const hora = () => { const d = new Date(), t = d.getHours() + ':' + pad(d.getMinutes()); if ($('#ho').textContent !== t) { $('#ho').textContent = t; mira(); } }; hora(); setInterval(hora, 1000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { hora(); mira(); toque = Date.now(); pronto(50); if (sup) despierta(); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { hora(); mira(); toque = Date.now(); mirada(); pronto(50); if (sup) despierta(); } });
 const enl = location.hash; if (/[#&]c=/.test(enl)) { history.replaceState(null, '', location.pathname); prueba(enl); }
-pinta(); semanas(); estado(); ruta(); sinc();
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.storage?.persist?.().catch?.(() => {});
+pinta(); semanas(); ruta(); sinc(); apuntaAvisos();
+navigator.storage?.persist?.().catch?.(() => {});
 </script>
 </body>
 </html>
