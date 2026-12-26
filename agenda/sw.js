@@ -1,6 +1,6 @@
 /* La app abre sin conexión: la página, primero de la red (si tarda más de 3 s, la guardada); lo demás, lo guardado.
    Las llamadas a la Sheet no pasan por aquí: ni se guardan ni se tocan. */
-const V='agenda-1',FIJO=['rubik.woff2','manifest.webmanifest','iconos/icono-192.png','iconos/icono-512.png','iconos/icono-512-mask.png'];
+const V='agenda-2',FIJO=['rubik.woff2','manifest.webmanifest','iconos/icono-192.png','iconos/icono-512.png','iconos/icono-512-mask.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./',...FIJO])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('agenda-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;

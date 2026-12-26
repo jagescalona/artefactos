@@ -122,6 +122,35 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--sub)
 #sin img{width:88px;height:88px;border-radius:22px}#sin h1{font-size:30px;line-height:1.1;font-weight:700}#sin ol{margin:0;padding-inline-start:24px;display:grid;gap:9px}#sin p{color:var(--sub)}#sip:not(:empty){color:var(--ink);font-weight:500;background:var(--S);color:var(--n);border-radius:12px;padding:11px 14px}
 #ins{background:var(--T);color:var(--n)}#ins .w{display:flex;align-items:center;gap:10px;min-height:56px}#ins span{flex:1;font-weight:500}#inb{min-height:42px;padding:0 16px;border-radius:10px;background:var(--n);color:#fff;font-weight:700}#inx{width:42px;height:42px;font-size:24px}
 </style>
+<style>
+/* En horizontal (.ap): cabecera y pestañas bajas. Y en Día, Semana, Mes y Año (.hz), cada hueco en su columna, como en la Sheet: todo cabe a lo ancho, cada tarea en una línea y se baja con el dedo */
+.ap #top{position:relative}
+.ap #cab .w{height:44px;max-width:none;padding-inline:max(12px,env(safe-area-inset-left,0px)) max(6px,env(safe-area-inset-right,0px))}
+.ap #cab h1{font-size:20px}.ap #ho{font-size:24px}.ap #cab hr{height:26px;width:2px}.ap #cab button{width:42px;height:44px}.ap #cab button svg,.ap #cab #bc svg{width:28px;height:28px}
+.ap #es{position:absolute;inset:env(safe-area-inset-top,0px) 0 auto;background:none;color:var(--n);pointer-events:none}
+.ap #es .w{max-width:none;min-height:44px;padding-inline:calc(max(12px,env(safe-area-inset-left,0px)) + 164px) calc(max(6px,env(safe-area-inset-right,0px)) + 236px)}
+.ap #es span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ap #es a{color:var(--n);pointer-events:auto;margin-inline-start:6px}
+.ap #banda .w{min-height:36px}.ap #banda b{font-size:18px}.ap #ba{height:36px}.hz #banda{display:none}
+.ap #pie nav{max-width:none;padding-inline:max(4px,env(safe-area-inset-left,0px)) max(4px,env(safe-area-inset-right,0px))}
+.ap #pie nav button{height:calc(32px + env(safe-area-inset-bottom,0px));border-radius:9px 9px 0 0;font-size:14px}.ap #pie nav button[aria-current]{height:calc(38px + env(safe-area-inset-bottom,0px));font-size:15px}
+.ap #pie nav small{display:inline;margin-inline-start:7px}.ap .cu4{display:inline-flex!important;padding:0}
+.ap #mas{width:50px;height:50px;border-radius:16px;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(100% + 9px);box-shadow:0 0 0 4px var(--bg)}
+.ap #av{inset:auto auto calc(46px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));width:min(560px,calc(100% - 90px));min-height:46px}
+.ap dialog{max-height:100%;padding-top:12px}.ap .bo{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding-block:8px calc(8px + env(safe-area-inset-bottom,0px))}.ap .pr{min-height:46px}
+.ap .lleno #v,.ap #banda .w{max-width:none}.ap .q4{grid-template:minmax(130px,1fr)/repeat(4,minmax(0,1fr))}.ap .q4 b{font-size:clamp(13px,2.1vw,20px)}.ap .q4 svg{width:52px;height:52px}.ap .q4.ch{grid-template-rows:104px}.ap .q4.ch b{font-size:14px}
+.hz #m{padding-block:0 66px}.hz #v{max-width:none;padding-inline:max(6px,env(safe-area-inset-left,0px)) max(6px,env(safe-area-inset-right,0px))}
+.hz .an{flex-wrap:nowrap;justify-content:flex-start;gap:14px;margin:5px 0}.hz .an div{flex:0 1 auto}.hz .an button{min-height:40px}.hz .an button+button{font-size:14px;padding:0 0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hz .an i{width:38px;height:38px;font-size:17px}.hz .an i::before{inset:4px}.hz .an .cd{border-radius:10px}.hz .an .cd::before{border-radius:7px}.hz .an .ll svg{width:22px;height:22px}
+.hz #v .lug{margin:5px 0}.hz #v .lug button{height:32px;font-size:13px}.hz #v .lug svg{width:18px;height:18px}
+.co{display:grid;grid-template-columns:repeat(var(--nc),minmax(0,1fr));gap:5px;min-height:calc(100dvh - 136px)}.co section{margin:0}.co .v{font-size:13px;padding-inline:8px}
+.co h2.s{position:sticky;top:0;z-index:2;align-items:center;gap:7px;height:27px;margin:0 0 4px;padding-inline:9px;border-radius:7px;background:var(--k);color:var(--kt);font-size:13px;white-space:nowrap;box-shadow:0 0 0 3px var(--bg)}.co h2.s b{font-size:17px}.co h2.s i{color:inherit;font-weight:700}
+.hz .f,.hz .t{border-radius:7px}.hz .f{margin-bottom:4px}.hz .f>span{padding-inline:11px;font-size:13px}
+.hz .t{grid-template-columns:32px auto minmax(0,1fr) auto;height:36px;min-height:0;overflow:hidden}.hz .ok{width:32px;height:36px}.hz .ck{width:21px;height:21px}.hz .t>.lu{width:18px;height:18px;margin:9px 6px 0 0}
+.hz .ab{display:flex;align-items:center;gap:7px;height:36px;min-height:0;padding:0 5px 0 0;white-space:nowrap}.hz .ab strong{flex:0 1 auto;font-size:var(--fz);line-height:36px;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal}
+.hz .ab .dh{display:block;flex:1 1 0;margin:0;font-size:12.5px;line-height:36px;overflow:hidden;text-overflow:ellipsis}
+.hz .ho{display:flex;align-items:center;gap:6px;padding-inline-end:8px;font-size:12.5px;line-height:1;white-space:nowrap}.hz .ho small{font-size:12.5px;gap:2px}.hz .ho svg{width:13px;height:13px}
+.hz .px{font-size:12.5px;padding:3px 5px;margin:0}.hz .ok.pe::after{font-size:13px}.hz .ok.pe.tr::after{font-size:11px;padding-top:6px}
+</style>
 <main id="m" tabindex="-1"><div class="w" id="v"></div></main>
 <div id="sin" hidden><div><img src="iconos/icono-192.png" alt=""><h1>Conecta la agenda con tu Sheet</h1><ol><li>Abre tu Sheet TAREAS en este móvil.</li><li>En la pestaña Trainer, marca la casilla «Dame un código».</li><li>Toca el enlace que sale debajo.</li></ol><p id="sip" role="status"></p>
 <label class="l" for="sii">Si el enlace no se abre aquí, cópialo y pégalo:</label><input class="c" id="sii" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://artefactos…"><button class="pr" id="sib">Conectar</button></div></div>
@@ -302,7 +331,11 @@ $('#v').addEventListener('focusout',()=>{if(pend&&!G){pend=false;setTimeout(pint
 /* === Pintar === */
 const tarjeta=t=>{const sm=[t.f&&fTxt(t.f),t.r&&ic.c+t.r].filter(Boolean),abajo=t.c&&(t.h?1:0)+(t.prop?1:0)+sm.length>1;if(t.c&&!abajo)sm.push(rep(t.c));const p=t.prop&&t.prop!=='?'?t.prop:'';
  return`<div class="f"><span><b>Cuándo</b><b>Lugar</b></span><div class="t" data-id="${esc(t.id)}" style="--c:${col(t.l)}"><button class="ok ${t.prop?'pe '+FL[t.l]:''}" data-a="${t.prop?'conf':'ok'}" aria-label="${t.prop?`${esc(t.n)}: la próxima, ${p?corta(p):'sin fecha'}. Vale`:'Hecha: '+esc(t.n)}">${ck(FL[t.l])}</button>${V==='L'&&sitio&&!busca?'':icl(t.l)}<div class="ab" data-a="ab" role="button" tabindex="0"><strong>${esc(t.n)}</strong>${t.d||abajo?`<div class="da"><span>${abajo?`<i>${rep(t.c)}</i>`:''}${esc(t.d.replace(/\s+/g,' '))}</span><button data-a="dato" aria-label="Leer el dato entero" hidden>${ic.l}</button></div>`:''}</div><div class="ho">${t.h||''}${t.prop?`<label class="px">¿${p?corta(p):'fecha'}?<input type="date" data-a="fe" id="px-${esc(t.id)}" aria-label="La próxima fecha" value="${p}"></label>`:''}${sm.map(x=>`<small>${x}</small>`).join('')}</div></div></div>`};
-const hueco=(p,L)=>`<section data-p="${p}"><h2 class="s"><b>${p}</b>${HUE[p]}<i>${L.length||''}</i></h2>${L.map(tarjeta).join('')||'<p class="v">Nada aquí.</p>'}</section>`;
+/* En horizontal: una línea por tarea; con tres o cuatro columnas, la alarma y la repetición, solo su señal */
+const GI=matchMedia('(orientation:landscape) and (min-width:560px) and (max-height:560px)');let hz=false,nc=2;
+const linea=t=>{const p=t.prop&&t.prop!=='?'?t.prop:'',an=nc<3,sm=[t.f&&fTxt(t.f),t.r&&ic.c+(an?t.r:''),t.c&&!t.prop&&(an?rep(t.c):'↻')].filter(Boolean);
+ return`<div class="f"><span><b>Cuándo</b><b>Lugar</b></span><div class="t" data-id="${esc(t.id)}" style="--c:${col(t.l)}"><button class="ok ${t.prop?'pe '+FL[t.l]:''}" data-a="${t.prop?'conf':'ok'}" aria-label="${t.prop?`${esc(t.n)}: la próxima, ${p?corta(p):'sin fecha'}. Vale`:'Hecha: '+esc(t.n)}">${ck(FL[t.l])}</button>${icl(t.l)}<div class="ab" data-a="ab" role="button" tabindex="0"><strong>${esc(t.n)}</strong>${t.d?`<small class="dh">${esc(t.d.replace(/\s+/g,' '))}</small>`:''}</div><div class="ho">${nc>3&&t.f&&faltan(t.f)>1?'':t.h||''}${t.prop?`<label class="px">¿${p?corta(p):'fecha'}?<input type="date" data-a="fe" id="px-${esc(t.id)}" aria-label="La próxima fecha" value="${p}"></label>`:''}${sm.map(x=>`<small>${x}</small>`).join('')}</div></div></div>`};
+const hueco=(p,L)=>`<section data-p="${p}"${hz?` style="${niv(p[0])}"`:''}><h2 class="s"><b>${p}</b>${HUE[p]}<i>${L.length||''}</i></h2>${L.map(hz?linea:tarjeta).join('')||'<p class="v">Nada aquí.</p>'}</section>`;
 const tramo=(p,L)=>`<section data-p="${p}" ${L.length?'':'class="vac"'}><h3><b>${p}</b> ${HUE[p]}</h3>${L.map(tarjeta).join('')}</section>`;
 const lugares=(L,sel,id)=>LUG.map(l=>`<button type="button" data-${id}="${l}" style="--c:${col(l)}" aria-pressed="${!sel||sel===l}"><svg class="lu" viewBox="0 0 24 24" aria-hidden="true">${LU[l][1]}</svg>${l}${L?` <b>${L.filter(t=>t.l===l).length||''}</b>`:''}</button>`).join('');
 const norma=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -310,7 +343,7 @@ const rejilla=p=>`<div class="g">${[P.slice(0,5),P.slice(5)].map(F=>`<div>${F.ma
 const lleno=r=>r.mx&&llevo(r)>=r.v,sue=new Set();
 const circulo=r=>{const n=llevo(r),s=sue.has(r.id);return`<div><button data-tr="${r.id}" data-a="mas1" aria-label="${esc(r.n)}, ${n} ${r.pe==='s'?'esta semana':'hoy'}. ${s?'Está sonando: toca para apagarla':'Sumar una'}"><i class="${r.pe==='s'?'':'cd'} ${s?'su':lleno(r)?'ll':''}" style="--p:${r.mx?Math.min(100,n/r.v*100):0}%">${s?ic.c:lleno(r)?ic.v:`<span>${n}</span>`}</i></button><button data-tr="${r.id}" data-a="trf" aria-label="Abrir ${esc(r.n)}">${esc(r.n)}</button></div>`};
 const fL=(d,o)=>d.toLocaleDateString('es-ES',o);
-function pinta(){
+function pinta(){hz=GI.matches&&V!=='L'&&!busca;nc=P.filter(p=>p[0]===V).length;document.body.classList.toggle('ap',GI.matches);document.body.classList.toggle('hz',hz);
  const f=(a,b)=>`del ${fL(a,a.getMonth()===b.getMonth()?{day:'numeric'}:{day:'numeric',month:'long'})} al ${fL(b,{day:'numeric',month:'long'})}`,bn=$('#banda'),k=E.tareas,es=x=>x+(x===1?' tarea':' tareas');
  const [t,s,c,ct]=busca?['Buscar','en todas las tareas','var(--field)','var(--ink)']:V==='S'?['Esta semana',f(de(mas(2)),de(mas(6))),'var(--S)','var(--n)']:V==='M'?['Este mes',f(de(mas(7)),de(mas(29))),'var(--M)','var(--n)']:V==='A'?['Año',`desde el ${fL(de(mas(30)),{day:'numeric',month:'long'})}`,'var(--A)','#fff']:V==='L'&&sitio?[LU[sitio][0],es(k.filter(x=>x.l===sitio).length),col(sitio),'var(--n)']:V==='L'?['Lugares',es(k.length),'var(--L)','#fff']:['','','',''];
  bn.hidden=!t;bn.style.setProperty('--k',c);bn.style.setProperty('--kt',ct);bn.querySelector('b').textContent=t;bn.querySelector('span').textContent=s;$('#ba').hidden=!(V==='L'&&sitio&&!busca);$('#m').classList.toggle('lleno',V==='L'&&!sitio&&!busca);
@@ -320,10 +353,12 @@ function pinta(){
  else if(V==='L'&&!sitio)h=`<div class="q4">${LUG.map(l=>{const L=k.filter(t=>t.l===l),n=L.filter(t=>t.p==='D0').length;return`<button data-q="${l}" style="--c:${col(l)}"><b>${LU[l][0]}</b><span>${es(L.length)}</span>${n?`<span>${n} para hoy</span>`:''}<svg class="lu" viewBox="0 0 24 24" aria-hidden="true">${LU[l][1]}</svg></button>`}).join('')}</div>`;
  else if(V==='L'){const L=k.filter(t=>t.l===sitio);h=`<div class="pa">${P.map(p=>tramo(p,de_(L,p))).join('')}</div>`+(L.length?'':'<p class="v">Nada aquí.</p>')}
  else{const L=k.filter(t=>t.p[0]===V),F=L.filter(t=>V==='D'||!lugar||t.l===lugar),X=E.hechas.filter(t=>t.cu===ymd(hoy()));
-  h=(V==='D'?`<div class="an">${E.tr.map(circulo).join('')}</div>`:`<div class="lug">${lugares(L,lugar,'f')}</div>`)+P.filter(p=>p[0]===V).map(p=>hueco(p,de_(F,p))).join('')
+  h=(V==='D'?`<div class="an">${E.tr.map(circulo).join('')}</div>`:`<div class="lug">${lugares(L,lugar,'f')}</div>`)+(hz?`<div class="co" style="--nc:${nc};--fz:${nc>3?13:nc>2?14:15}px">`:'')+P.filter(p=>p[0]===V).map(p=>hueco(p,de_(F,p))).join('')+(hz?'</div>':'')
   +(V==='D'&&X.length?`<details><summary>Hechas hoy: ${X.length}</summary>${X.map(t=>`<div class="he"><span>${esc(t.n)}</span><button data-a="vuelve" data-i="${E.hechas.indexOf(t)}">Recuperar</button></div>`).join('')}</details>`:'')}
  const ab=$('#v details')?.open;$('#v').innerHTML=h;if(ab&&$('#v details'))$('#v details').open=true;
+ for(const d of document.querySelectorAll('.dh'))if(d.offsetWidth<30)d.style.visibility='hidden';
  for(const d of document.querySelectorAll('.da')){const x=d.firstElementChild;d.lastElementChild.hidden=!(x.scrollWidth>x.clientWidth+1||T(d.closest('.t').dataset.id)?.d.includes('\n'))}}
+GI.addEventListener('change',()=>{if(G)pend=true;else{pinta();m.scrollTop=0}});
 const reloj=()=>{const d=new Date;$('#tit').textContent=fL(d,{weekday:'long',day:'numeric'}).replace(',','');$('#ho').textContent=pad(d.getHours())+':'+pad(d.getMinutes());
  $('#bc').innerHTML=`<svg viewBox="0 0 32 32" stroke-width="2"><rect x="3" y="6" width="26" height="23" rx="3.500" fill="#fff"/><path d="M3 13V9.500A3.500 3.500 0 0 1 6.500 6h19A3.500 3.500 0 0 1 29 9.500V13z" fill="#e06666"/><path d="M10 3v5M22 3v5"/><text x="16" y="25.500" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1a22" stroke="none">${d.getDate()}</text></svg>`};
 
@@ -345,18 +380,18 @@ for(const z of[m,$('#banda')]){z.addEventListener('touchstart',e=>{const t=e.tou
 
 /* Descolgar: la tarea flota con el dedo, su hueco va por la lista y al soltarla se queda ahí */
 function descuelga({t,x,y,id:pid,en,t0}){const f=t.parentElement,id=t.dataset.id;
- const b=f.getBoundingClientRect(),v=f.cloneNode(true);v.className='f vuela';v.style.cssText=`left:${b.left}px;top:${b.top}px;width:${b.width}px`;document.body.append(v);
- G={id,f,v,pid,x,y,en,t0,x0:x,y0:y,mv:false,dy:y-b.top,top:b.top,al:b.height,tab:'',tt:0};f.classList.add('hu');f.style.height=b.height+'px';f.addEventListener('touchmove',quieta,{passive:false});document.body.classList.add('arr');$('#av').hidden=true;
+ const b=f.getBoundingClientRect(),v=f.cloneNode(true);v.className='f vuela';v.style.cssText=`left:${b.left}px;top:${b.top}px;width:${b.width}px`;v.style.setProperty('--fz',getComputedStyle(t.querySelector('strong')).fontSize);document.body.append(v);
+ G={id,f,v,pid,x,y,en,t0,x0:x,y0:y,mv:false,dy:y-b.top,top:b.top,left:b.left,al:b.height,tab:'',tt:0};f.classList.add('hu');f.style.height=b.height+'px';f.addEventListener('touchmove',quieta,{passive:false});document.body.classList.add('arr');$('#av').hidden=true;
  m.scrollTop+=f.getBoundingClientRect().top-b.top;getSelection()?.removeAllRanges();for(const k of['touchend','touchcancel'])f.addEventListener(k,()=>deja({type:k==='touchend'?'pointerup':'pointercancel',pointerId:pid,dedo:true}),{once:true});try{m.setPointerCapture(pid)}catch{}requestAnimationFrame(bucle)}
-function bucle(){if(!G)return;const b=m.getBoundingClientRect(),s=G.y<b.top+70?G.y-b.top-70:G.y>b.bottom-70&&G.y<b.bottom?G.y-b.bottom+70:0;if(s)m.scrollTop+=Math.max(-13,Math.min(13,s/4));G.v.style.transform=`translateY(${G.y-G.dy-G.top}px)`;coloca();requestAnimationFrame(bucle)}
-function coloca(){const c=G.y-G.dy+G.al/2,S=[...document.querySelectorAll('#v section[data-p]')];if(!S.length)return;let s=S[0],ref=null;for(const z of S)if(z.getBoundingClientRect().top<=c)s=z;
+function bucle(){if(!G)return;const b=m.getBoundingClientRect(),z=hz?44:70,s=G.y<b.top+z?G.y-b.top-z:G.y>b.bottom-z&&G.y<b.bottom?G.y-b.bottom+z:0;if(s)m.scrollTop+=Math.max(-13,Math.min(13,s/4));G.v.style.transform=`translate(${hz?G.x-G.x0:0}px,${G.y-G.dy-G.top}px)`;coloca();requestAnimationFrame(bucle)}
+function coloca(){const c=G.y-G.dy+G.al/2,S=[...document.querySelectorAll('#v section[data-p]')];if(!S.length)return;let s=S[0],ref=null;if(hz)s=S.find(z=>G.x<z.getBoundingClientRect().right+3)||S[S.length-1];else for(const z of S)if(z.getBoundingClientRect().top<=c)s=z;
  for(const q of s.querySelectorAll('.f:not(.hu)')){const b=q.getBoundingClientRect();if(c<b.top+b.height/2){ref=q;break}}
  if(G.f.parentElement!==s||G.f.nextElementSibling!==ref)s.insertBefore(G.f,ref)}
 function cambia(k){V=k;sitio=lugar='';pinta();m.scrollTop=0;for(const q of document.querySelectorAll('#v .f'))if(q!==G.f&&q.querySelector('.t').dataset.id===G.id)q.remove();vib(20);coloca()}
 addEventListener('pointermove',e=>{if(!G||e.pointerId!==G.pid)return;G.x=e.clientX;G.y=e.clientY;if(Math.hypot(G.x-G.x0,G.y-G.y0)>8)G.mv=true;const k=document.elementFromPoint(G.x,G.y)?.closest('#tabs button')?.dataset.v||'';if(k!==G.tab){G.tab=k;clearTimeout(G.tt);if(k&&k!=='L'&&k!==V)G.tt=setTimeout(()=>G&&cambia(k),420)}});
 /* Al levantar el dedo del menú recién abierto, que no toque lo que queda debajo */
 const listo=()=>document.body.classList.remove('lg');addEventListener('pointerdown',listo,true);
-const deja=e=>{if(frena===Infinity)frena=Date.now();setTimeout(listo,300);if(!G||e.pointerId!==G.pid||e.type==='pointercancel'&&!e.dedo&&e.pointerType==='touch')return;const g=G,s=g.f.closest('section');G=null;clearTimeout(g.tt);if(!g.mv&&e.type==='pointerup'&&Date.now()-g.t0<550){g.v.remove();document.body.classList.remove('arr');document.body.classList.add('lg');pinta();return g.en==='ok'?completar(g.id):g.en==='dato'?lector(T(g.id)):ficha(g.id)}const y=g.f.getBoundingClientRect().top;g.v.style.transition='transform .14s';g.v.style.transform=`translateY(${y-g.top}px)`;
+const deja=e=>{if(frena===Infinity)frena=Date.now();setTimeout(listo,300);if(!G||e.pointerId!==G.pid||e.type==='pointercancel'&&!e.dedo&&e.pointerType==='touch')return;const g=G,s=g.f.closest('section');G=null;clearTimeout(g.tt);if(!g.mv&&e.type==='pointerup'&&Date.now()-g.t0<550){g.v.remove();document.body.classList.remove('arr');document.body.classList.add('lg');pinta();return g.en==='ok'?completar(g.id):g.en==='dato'?lector(T(g.id)):ficha(g.id)}const{top:y,left:iz}=g.f.getBoundingClientRect();g.v.style.transition='transform .14s';g.v.style.transform=`translate(${iz-g.left}px,${y-g.top}px)`;
  setTimeout(()=>{g.v.remove();document.body.classList.remove('arr');const vec=q=>q?.classList.contains('f')?q.querySelector('.t').dataset.id:'',sig=vec(g.f.nextElementSibling),ant=vec(g.f.previousElementSibling),p=s?.dataset.p;
   if(e.type==='pointercancel'||!p)pinta();else{pend=false;ordenar(g.id,p,sig,ant)}
   const n=document.querySelector(`#v .t[data-id="${g.id}"]`);if(n)m.scrollTop+=n.getBoundingClientRect().top-y},150)};
