@@ -1,0 +1,2 @@
+{"id":"/listas/","name":"Listas de casa","short_name":"Listas","description":"La compra y las semanas, entre dos móviles","lang":"es","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#f8f3e8","theme_color":"#a8cfa0",
+"icons":[{"src":"iconos/icono-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"iconos/icono-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"iconos/icono-512-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

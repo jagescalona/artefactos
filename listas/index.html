@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="theme-color" content="#a8cfa0">
+<title>Listas de casa</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="iconos/icono-192.png"><link rel="apple-touch-icon" href="iconos/icono-192.png">
+<style>@font-face{font-family:'Barlow Condensed';font-weight:500;src:url(letra/500.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:600;src:url(letra/600.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;src:url(letra/700.woff2) format('woff2')}</style>
+<style>
+/* Siempre clara: crema mate, sin versión oscura (Pepon, 25/12/2026) */
+:root{color-scheme:light;--bg:#f8f3e8;--ink:#101820;--sub:#5d574b;--line:#e0d7c4;--field:#ebe3d2;--P:#1f4fd8;--M:#bb8df2;--cab:#a8cfa0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 21px/1.15 'Barlow Condensed','Arial Narrow',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation}
+[hidden]{display:none!important}h1,h2,p{margin:0}h1,h2{font-weight:700;line-height:1}
+:focus-visible{outline:3px solid var(--P);outline-offset:2px}
+.b{height:46px;padding:0 16px;border:3px solid var(--ink);font-size:20px;font-weight:600;white-space:nowrap}
+.n{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#com{height:100%;max-width:600px;margin-inline:auto;display:flex;flex-direction:column}
+#com header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:9px 16px;background:var(--cab)}
+#com h1{font-size:32px}#ho{font-size:52px;line-height:1;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}#bs{justify-self:end;padding:0 12px}
+.av2{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px;background:#fff6cf}#es{padding:6px 16px;background:var(--field);font-size:18px}
+#con{padding:22px 16px;display:grid;gap:14px;font-size:22px}#con h2{font-size:28px}#con .c{margin:0}
+#li{flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;padding:0 10px 16px}
+.f{display:grid;grid-template-columns:52px minmax(0,1fr) 50px 50px;align-items:center;min-height:58px;border-bottom:2px solid var(--line)}
+.f>button{min-height:56px;display:grid;place-items:center}
+.ck i{width:32px;height:32px;border:3px solid var(--ink);display:grid;place-items:center}.ck:active i{background:var(--ink)}
+.f .no{display:block;place-items:normal;text-align:start;padding:6px 6px 6px 2px;font-size:25px;line-height:1.05;overflow-wrap:anywhere}
+.no small{display:block;font-size:17px;line-height:1.15;color:var(--sub)}
+.q i{font-style:normal;min-width:40px;height:40px;padding:0 4px;border:2px solid var(--sub);display:grid;place-items:center;font-size:23px;font-weight:700}
+.q.u i{font-weight:500;color:var(--sub);border-color:var(--line)}
+.of svg{width:38px;height:38px;display:block}.of svg>path{fill:none;stroke:var(--sub);stroke-width:2}.of g{fill:none;stroke:var(--sub);stroke-width:2.6;stroke-linecap:round}
+.of[aria-pressed=true] svg>path{fill:#e0241b;stroke:#e0241b}.of[aria-pressed=true] g{stroke:#ffe14a}
+.on{animation:ve 1s}@keyframes ve{0%,60%{background:#ffe14a66}}
+.sup .f{min-height:76px}.sup .no{font-size:34px}.sup .f>button{min-height:74px}.sup .q i{font-size:28px;height:46px}
+.he{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 6px 6px;font-size:23px}.he h2{font-size:23px}
+.ca{grid-template-columns:52px minmax(0,1fr);min-height:50px;border:0;color:var(--sub)}.ca>button{min-height:48px}.ca i{background:var(--ink);color:var(--bg)}.ca span{text-decoration:line-through;font-size:22px}
+.ca svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3.4}
+.sie{display:flex;flex-wrap:wrap;gap:8px;padding:4px 6px}.sie button{min-height:46px;padding:4px 13px;border:2px solid var(--ink);text-align:start}
+.lin{border-top:5px solid var(--ink);margin:22px -10px 0;padding:16px 16px 6px}.lin+.sie{padding-inline:6px}.otro{display:block;margin:30px 6px 6px;min-height:44px;color:var(--sub);text-decoration:underline}
+.va{padding:26px 6px 10px;color:var(--sub);font-size:22px}
+#su{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}#su:empty{display:none}#su button{flex:none;height:44px;padding:0 13px;background:var(--field)}
+#an{display:flex;gap:8px;padding:10px 16px;border-top:2px solid var(--ink)}
+#an input{flex:1 1 0;height:52px;padding:0 12px;border:3px solid var(--ink);background:var(--bg)}#an button{height:52px;padding:0 18px;background:var(--P);color:#fff;font-weight:700}
+::placeholder{color:var(--sub);opacity:1}
+#com nav{display:grid;grid-template-columns:1fr 1fr;font-size:23px;font-weight:700}#com nav a{height:56px;display:grid;place-items:center;text-decoration:none;color:inherit;background:var(--field)}#com nav [aria-current]{background:var(--ink);color:var(--bg)}
+</style>
+<div id="com">
+  <header><h1>Compra</h1><b id="ho">00:00</b><button class="b" id="bs" data-a="sup" aria-pressed="false" aria-label="Estoy en el súper">Súper</button></header>
+  <div id="ins" class="av2" hidden><span>Ponla en tu pantalla de inicio</span><button class="b n" data-a="insta">Instalar</button></div>
+  <div id="es" role="status" hidden></div>
+  <section id="con" hidden><h2>Este móvil no está conectado</h2><p>Abre aquí el enlace de conexión. Si ya lo tienes copiado, pégalo:</p><input class="c" id="pe" aria-label="Enlace de conexión" autocomplete="off"><button class="b n" data-a="pega">Conectar</button><p id="cot" role="status"></p></section>
+  <main id="li"></main>
+  <div id="su" aria-label="De lo de siempre"></div>
+  <form id="an"><input id="que" aria-label="Qué falta" placeholder="Leche, 6 huevos y 2 de pan" autocomplete="off" enterkeyhint="send"><button>Añadir</button></form>
+  <nav aria-label="Pantallas"><a href="#compra" aria-current="page">Compra</a><a href="#semanas">Semanas</a></nav>
+</div>
+
+<style>
+/* Las semanas se dibujan tumbadas: con la pantalla de pie, la página sale girada y hay que girar el móvil */
+#sem{position:fixed;left:0;top:0;width:100vw;width:100dvw;height:100vh;height:100dvh;background:var(--bg);padding:6px;display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:6px}
+@media (orientation:portrait){#sem{width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:0 0;transform:translateX(100vw) rotate(90deg)}}
+#dias{display:grid;grid-template:repeat(2,minmax(0,1fr))/repeat(7,minmax(0,1fr));gap:5px}
+.d{position:relative;border:2px solid var(--ink);display:flex;flex-direction:column;gap:3px;padding:0 4px 4px;overflow:hidden}
+.d>.dn{display:flex;align-items:baseline;gap:5px;padding:4px 1px 1px;font-size:17px;text-align:start}.d>.dn::after{content:'';position:absolute;inset:0}
+.dn b{font-size:27px;line-height:1;font-weight:700}.dn em{font-style:normal;font-size:13.5px;line-height:1;margin-inline-start:auto;text-align:end}
+.ro .dn{color:#c01a12}.sa{background:radial-gradient(circle at 20% 15%,#cfe6ff,transparent 70%),radial-gradient(circle at 90% 90%,#c9f0e2,transparent 75%),#eaf3f6}.do{background:radial-gradient(circle at 80% 15%,#ffd3dc,transparent 70%),radial-gradient(circle at 10% 90%,#ffe3b8,transparent 75%),#fdeee6}
+.hoy{border-width:4px;padding:0 2px 2px}.hoy .dn{background:var(--ink);color:var(--bg);margin:0 -2px 1px;padding:3px 4px 3px}.hoy.ro .dn{color:#ff8a80}
+.nt{position:relative;z-index:1;text-align:start;padding:4px 5px 5px;font-size:clamp(16px,2.25vmax,18px);hyphens:auto;line-height:1.05;font-weight:600;border:2px solid var(--c);background:var(--c);color:var(--t)}
+.nt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--l);overflow:hidden;overflow-wrap:anywhere}
+.p{--c:var(--P);--t:#fff}.m{--c:var(--M);--t:#101820}
+.pas .nt{background:none;color:inherit}.pas .dn{color:var(--sub)}
+.mas{position:relative;z-index:1;font-size:16px;font-weight:600;text-align:start;padding:2px 6px;min-height:26px}
+#lado{display:grid;grid-template-rows:1fr 1fr;gap:5px}#lado>*{display:grid;place-content:center;justify-items:center;gap:4px;font-size:18px;font-weight:700;line-height:1;text-align:center;text-decoration:none}
+#lado a{background:var(--field);color:inherit}#lado button{background:var(--ink);color:var(--bg)}#lado svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div id="sem" hidden><div id="dias"></div><div id="lado"><button data-a="lejos" id="bl"></button><a href="#compra"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 6h5l5 20h17l4-14H11"/><circle cx="16" cy="33" r="2"/><circle cx="29" cy="33" r="2"/></svg>Compra</a></div></div>
+
+<style>
+dialog{margin:auto auto 0;width:100%;max-width:600px;max-height:96%;border:0;border-top:6px solid var(--ink);padding:16px 16px 18px;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(10 16 24/.6)}dialog:focus{outline:none}
+.cx{float:left;width:48px;height:48px;margin:-9px 10px 0 -8px;display:grid;place-items:center;background:var(--field)}.cx svg{width:24px;height:24px;stroke:currentColor;stroke-width:3.2;fill:none}dialog form,dialog .te,dialog .ba{clear:both}dialog h2{min-height:34px}
+dialog h2{font-size:30px;margin-bottom:12px;overflow-wrap:anywhere}
+dialog label{display:block;font-size:18px;margin-top:10px}.c{display:block;width:100%;height:52px;margin-top:4px;padding:0 12px;border:3px solid var(--ink);background:var(--bg);font-size:22px}
+.li{display:flex;align-items:center;gap:8px;margin-top:12px}.li>span{flex:1}.li output{min-width:44px;text-align:center;font-size:28px;font-weight:700}.li .b{min-width:52px;font-size:26px;padding:0 10px}
+.li .of{width:50px;height:50px;display:grid;place-items:center}
+.ic{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;max-height:148px;overflow-y:auto;margin-top:8px}.ic button{height:46px;font-size:27px;border:3px solid transparent}.ic [aria-pressed=true]{border-color:var(--ink)}
+.bo{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.bo button{flex:1 1 auto;height:54px}.bo .n{flex-basis:100%;font-size:23px}
+.te{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.te button{height:62px;font-size:30px;font-weight:600;background:var(--field)}.te .n{background:var(--ink)}.te .t{font-size:22px}
+#num{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}#num h2{margin:0}#num output{font-size:58px;font-weight:700;line-height:1;min-width:1.2em;text-align:end}
+.qu{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.qu button{height:50px;border:3px solid var(--ink);font-weight:600}.qu [aria-pressed=true]{background:var(--c);color:var(--t)}
+.ba{display:grid;gap:6px;margin-top:8px}.ba button{padding:8px 12px 9px;text-align:start;background:var(--c);color:var(--t);font-size:22px}.ba small{display:block;font-size:17px}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) 54px;align-items:center;border-bottom:2px solid var(--line)}.sl button{min-height:52px;text-align:start;font-size:24px}.sl button+button{display:grid;place-items:center}.sl svg{width:24px;height:24px;stroke:currentColor;stroke-width:3.4;fill:none}.sl.fu{grid-template-columns:minmax(0,1fr) auto;color:var(--sub)}.sl.fu span{text-decoration:line-through;font-size:24px}.sl.fu button{font-size:20px;font-weight:700;text-decoration:underline;padding:0 6px}.po{display:flex;gap:8px;margin-bottom:10px}.po input{margin:0;flex:1 1 0}.po button{height:52px;padding:0 18px;background:var(--P);color:#fff;font-weight:700}
+#av{position:fixed;z-index:9;left:50%;translate:-50%;bottom:134px;width:min(568px,calc(100% - 24px));display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:4px 6px 4px 16px;min-height:52px;box-shadow:0 0 0 3px var(--bg)}#sem #av{position:absolute;bottom:14px}#av button{height:44px;padding:0 12px;font-weight:700;text-decoration:underline}
+</style>
+<dialog id="dg" tabindex="-1"></dialog>
+<div id="av" role="status" hidden><span></span><button data-a="deshaz">Deshacer</button></div>
+
+<script>
+/* El banco de iconos: el dibujo y, detrás, las palabras que lo sacan. Manda la primera que aparece en el nombre; si empatan, la más larga */
+const BANCO = `🍌 platano,banana|🍎 manzana|🍐 pera|🍊 naranja,mandarina,clementina|🍋 limon,lima|🍉 sandia|🍇 uva,pasas|🍓 fresa,freson|🫐 arandano,mora,frutos rojos|🍈 melon|🍒 cereza,picota|🍑 melocoton,nectarina,albaricoque,paraguaya|🥭 mango|🍍 pina|🥥 coco|🥝 kiwi|🍅 tomate|🥑 aguacate|🍆 berenjena|🥔 patata|🥕 zanahoria|🌽 maiz,mazorca,palomitas|🌶️ guindilla,chile,picante|🫑 pimiento|🥒 pepino,calabacin,pepinillo|🥬 lechuga,acelga,col,repollo,canonigos,rucula,ensalada,espinaca,puerro,apio|🥦 brocoli,coliflor|🧄 ajo|🧅 cebolla,cebolleta,cebollino|🍄 seta,champinon|🎃 calabaza|🫘 alubia,judia pinta,garbanzo,lenteja,legumbre,habichuela,frijol|🫛 guisante,judia verde,judia,haba,edamame|🥜 cacahuete,frutos secos,almendra,pistacho,anacardo,avellana,crema de cacahuete|🌰 castana,nuez,nueces|🍠 boniato,batata|🫒 aceituna,aceite,aceite de oliva|🌿 perejil,albahaca,cilantro,laurel,romero,oregano,hierbabuena,menta|🫚 jengibre|🥖 pan,barra,baguette|🍞 pan de molde,pan tostado,pan rallado,biscotes|🥐 croissant,cruasan,napolitana,bolleria|🫓 tortitas,tortillas,wraps,pan de pita,obleas|🥨 snacks,lazos|🥯 mollete,bagel|🥞 crepes|🧇 gofre|🧀 queso,quesitos,parmesano,mozzarella|🥛 leche,nata,bebida de avena,kefir|🥣 cereales,avena,muesli,granola,yogur,yogurt,cuajada|🧈 mantequilla,margarina|🥚 huevo|🥓 bacon,beicon,panceta,tocino|🥩 carne,filete,ternera,chuleta,chuleton,cerdo,lomo,solomillo,carne picada,hamburguesa de ternera,cordero,secreto|🍗 pollo,alitas,muslos,contramuslo|🦃 pavo|🍖 costilla,jamon,paletilla,jamoncito|🌭 salchicha,chorizo,salchichon,fuet,mortadela,longaniza,morcilla,embutido|🍔 hamburguesa|🍕 pizza|🥪 sandwich|🌮 taco|🥙 kebab,falafel|🥟 empanadilla,gyoza|🥧 empanada|🍝 pasta,espagueti,macarron,tallarin,fideos chinos,lasana,canelones|🍜 fideo,ramen,sopa|🍲 caldo,pure,gazpacho,salmorejo,crema de verduras|🥘 paella|🍚 arroz|🥫 tomate frito,conserva,lata,ketchup,mostaza,mayonesa,salsa,pate,hummus|🐟 pescado,atun,merluza,bacalao,sardina,boqueron,dorada,lubina,caballa,anchoa,melva|🍣 salmon,sushi|🦐 gamba,langostino,marisco|🦑 calamar,chipiron,sepia|🐙 pulpo|🦪 mejillon,almeja,berberecho|🦀 cangrejo,surimi|🧂 sal,especias,pimienta,comino,pimenton,avecrem,curry|🍯 miel|🍬 azucar,caramelo,chuches,gominola,chicle,turron,edulcorante|🍫 chocolate,cacao,colacao,cola cao,nesquik,bombones,nocilla,nutella|🍪 galleta|🍩 donut,dona|🍰 tarta,bizcocho,pastel|🧁 magdalena,levadura|🍨 helado|🍮 flan,natillas|🍓 mermelada|🍟 patatas fritas,papas|🌾 harina|🧃 zumo|💧 agua|🥤 coca cola,cocacola,refresco,fanta,gaseosa,tonica,aquarius,nestea|🍺 cerveza|🍷 vino,tinto|🥂 cava,champan|🍸 ginebra,ron,whisky,vodka|☕ cafe,capsulas|🍵 te,infusion,manzanilla,poleo|🧊 hielo|🍾 vinagre,sidra|🧻 papel higienico,papel de cocina,papel,servilleta,panuelo,kleenex|🧴 detergente,champu,gel,crema,suavizante,acondicionador,desodorante,colonia,crema solar,lavavajillas|🧼 jabon,estropajo|🧽 bayeta,esponja|🧺 lavadora|🫧 lejia,limpiador,amoniaco,friegasuelos,limpiacristales,quitagrasas|🧹 escoba,recogedor|🪣 fregona,cubo|🗑️ bolsas de basura,basura|🛍️ bolsa|🧤 guantes|🪥 cepillo de dientes,pasta de dientes,dentifrico,cepillo|🪒 cuchilla,maquinilla,espuma de afeitar|💊 medicina,ibuprofeno,paracetamol,pastillas|🩹 tirita,gasas|🩸 compresa,tampon,salvaslip|🍼 panal,biberon,toallitas,potito|🐶 pienso,perro,comida del perro|🐱 gato,arena|🔋 pila|💡 bombilla|🕯️ vela|🍽️ platos,vasos,cubiertos|🥡 papel de aluminio,papel film,papel de horno,film,tupper|🧯 gas,bombona|🪵 lena,carbon|🪴 planta,abono,tierra|💐 flores|🎁 regalo|🎈 globo|✏️ boligrafo,lapiz,cuaderno,folios`;
+const quita = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const raiz = (s) => quita(s).split(/[^a-z0-9]+/).filter(Boolean).map((w) => w.replace(/s$/, '').replace(/e$/, ''));
+const ICONOS = [], CLAVES = [];
+for (const g of BANCO.split('|')) { const i = g.indexOf(' '), e = g.slice(0, i); if (!ICONOS.includes(e)) ICONOS.push(e); for (const k of g.slice(i + 1).split(',')) CLAVES.push([raiz(k), e]); }
+function icono(n) {
+  const w = raiz(n); let m = null;
+  for (const [k, e] of CLAVES) for (let p = 0; p + k.length <= w.length; p++) if (k.every((x, j) => x === w[p + j])) { if (!m || p < m.p || (p === m.p && k.length > m.l)) m = { p, l: k.length, e }; break; }
+  return m ? m.e : '';
+}
+
+/* Lo guardado. L: la compra (e: f falta, c carro, h lo de siempre, x borrado). N: las notas. Todo cambio pasa por manda() */
+const $ = (s) => document.querySelector(s), esc = (s) => String(s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt() + ';');
+const pad = (n) => String(n).padStart(2, '0'), iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()), de = (f) => new Date(f + 'T12:00:00');
+const mas = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const largo = (f) => de(f).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }), may = (s) => s[0].toUpperCase() + s.slice(1);
+const API = (u) => window.API_PRUEBA || 'https://script.google.com/macros/s/' + u + '/exec';
+const nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const lunes = () => { const h = new Date(); h.setHours(12, 0, 0, 0); return mas(h, -((h.getDay() + 6) % 7)); };
+/* K: la llave de este móvil. B: lo último que dijo la Sheet. Q: los cambios por mandar. S: lo que se ve, B con Q encima */
+const KEY = 'listas-2', lim = (x) => JSON.parse(JSON.stringify(x));
+let G; try { G = JSON.parse(localStorage.getItem(KEY)); } catch { }
+let { K = null, B = { L: [], N: [] }, Q = [], f: hue = '', txt = '' } = G || {}, S, rev = null, yo = K?.w || 'P';
+const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify({ K, B, Q, f: hue, txt })); } catch { } };
+function aplica(s, a) { const x = s[a.t].find((i) => i.id === a.id); if (x) Object.assign(x, a.c); else if (a.c.n || a.c.t) s[a.t].push({ id: a.id, ...a.c }); }
+function rehaz() { S = lim(B); for (const a of Q) aplica(S, a); S.L.sort((a, b) => a.o - b.o); }
+rehaz();
+/* Todo cambio pasa por aquí: se ve ya, entra en la cola y la Sheet lo recibe después */
+function manda(t, id, c) {
+  const x = S[t].find((i) => i.id === id);
+  if (rev) rev.unshift([t, id, x ? Object.fromEntries(Object.keys(c).map((k) => [k, x[k] ?? null])) : t === 'L' ? { e: 'x' } : { x: true }]);
+  const a = { i: nid(), t, id, c }; aplica(S, a); S.L.sort((p, q) => p.o - q.o); Q.push(a); guarda(); pronto(300); estado();
+}
+/* Hace algo y devuelve cómo deshacerlo, solo con lo que ha cambiado */
+function conVuelta(fn) { rev = []; fn(); const r = rev; rev = null; return () => { for (const a of r) manda(...a); pinta(); semanas(); }; }
+const X = (id) => S.L.find((i) => i.id === id), en = (e) => S.L.filter((i) => i.e === e);
+let sup = false, nuevo = [], atras = null, tim = 0, ord = 0;
+const ulti = () => (ord = Math.max(Date.now(), ord + 1));
+
+/* La compra */
+const OF = '<svg viewBox="0 0 40 40" aria-hidden="true"><path stroke-linejoin="round" d="M20 3l4.600 4.400 6.200-1.600 1.600 6.200 5.600 3.200-2.800 5.600 2.200 6-5.800 2.600-1.200 6.400-6.400-.4-4 4.600-4-4.600-6.400.4-1.200-6.400-5.800-2.600 2.200-6L2 15.200 7.600 12l1.600-6.200 6.200 1.600z"/><g><path d="M15 26.500 25 13.500"/><circle cx="15" cy="15.500" r="2.300"/><circle cx="25" cy="24.500" r="2.300"/></g></svg>';
+const VI = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.500 8 15.500 17 5"/></svg>';
+const ico = (i) => (i.ic === null || i.ic === undefined ? icono(i.n) : i.ic), con = (i) => esc(i.n) + (ico(i) ? '&nbsp;' + ico(i) : '');
+const fila = (i) => `<div class="f${nuevo.includes(i.id) ? ' on' : ''}" data-id="${i.id}"><button class="ck" data-a="ck" aria-label="Comprado: ${esc(i.n)}"><i></i></button><button class="no" data-a="ed">${con(i)}${i.no ? `<small>${esc(i.no)}</small>` : ''}</button><button class="q${i.q > 1 ? '' : ' u'}" data-a="q" aria-label="Cantidad de ${esc(i.n)}: ${i.q}"><i>${i.q}</i></button><button class="of" data-a="of" aria-pressed="${!!i.of}" aria-label="Solo si hay oferta: ${esc(i.n)}">${OF}</button></div>`;
+function pinta() {
+  const f = en('f'), c = en('c'), h = en('h').filter((i) => i.si).sort((a, b) => a.n.localeCompare(b.n, 'es')), si = f.filter((i) => !i.of), no = f.filter((i) => i.of);
+  $('#li').className = sup ? 'sup' : '';
+  $('#li').innerHTML = (f.length ? (sup && no.length ? si.map(fila).join('') + '<div class="he"><h2>Solo si hay oferta</h2></div>' + no.map(fila).join('') : f.map(fila).join('')) : `<p class="va">${c.length ? 'Ya está todo en el carro.' : 'No falta nada. Escribe abajo lo que haga falta.'}</p>`)
+    + (c.length ? '<div class="he"><h2>En el carro</h2><button class="b n" data-a="fin">Compra terminada</button></div>' + c.map((i) => `<div class="f ca" data-id="${i.id}"><button class="ck" data-a="ck" aria-label="Devolver a la lista: ${esc(i.n)}"><i>${VI}</i></button><span>${con(i)}</span></div>`).join('') : '')
+    + (!sup ? '<div class="he lin"><h2>Lo de siempre</h2><button class="b n" data-a="siem" aria-label="Poner o quitar en lo de siempre" style="width:52px;padding:0;font-size:32px;line-height:1">+</button></div><div class="sie">' + h.map((i) => `<button data-a="vu" data-id="${i.id}">${con(i)}</button>`).join('') + '</div>' + (K ? '<button class="otro" data-a="otro">Poner la app en otro móvil</button>' : '') : '');
+  nuevo = [];
+  const b = $('#bs'); b.textContent = sup ? 'Salir' : 'Súper'; b.setAttribute('aria-label', sup ? 'Salir del súper' : 'Estoy en el súper'); b.setAttribute('aria-pressed', sup); b.classList.toggle('n', sup); estado(); sugiere();
+}
+function sugiere() {
+  const t = quita($('#que').value.split(/,|\sy\s/).pop().trim()).replace(/^\d+\s*(de )?/, '');
+  $('#su').innerHTML = sup || !t ? '' : en('h').filter((i) => i.si && (quita(i.n).startsWith(t) || quita(i.n).includes(' ' + t))).slice(0, 5).map((i) => `<button type="button" data-a="su" data-id="${i.id}">${con(i)}</button>`).join('');
+}
+/* «leche, 6 huevos y 2 de pan»: cada cosa, con su cantidad; «1 kg de patatas», con el peso debajo */
+const NUM = { un: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, docena: 12 };
+function lee(s) {
+  return s.split(/\s*(?:,(?!\d)|;|\n)\s*|\s+y\s+(?!medi[oa]\s+de\b)/i).map((t) => t.trim()).filter(Boolean).map((t) => {
+    let q = 1, no = '', dicho = false, m;
+    if ((m = t.match(/^((?:\d+(?:[.,]\d+)?|medio|un|una|dos|tres|cuatro|cinco)\s*(?:kg|kilos?|g|gr|gramos|l|litros?)(?: y medio)?)\s+(?:de\s+)?(.+)$/i))) { no = m[1]; t = m[2]; }
+    else if ((m = t.match(/^media docena (?:de )?(.+)$/i))) { q = 6; t = m[1]; dicho = true; }
+    else if ((m = t.match(/^(?:una )?docena (?:de )?(.+)$/i))) { q = 12; t = m[1]; dicho = true; }
+    else if ((m = t.match(/^(\d{1,3}|una?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\s+(?:de\s+)?(.+)$/i))) { q = NUM[m[1].toLowerCase()] || +m[1] || 1; t = m[2]; dicho = true; }
+    return { n: may(t), q, no, dicho };
+  });
+}
+function anade(s) {
+  for (const x of lee(s)) {
+    const r = raiz(x.n).join(' '), ya = S.L.find((i) => i.e !== 'x' && raiz(i.n).join(' ') === r), c = { e: 'f' };
+    if (ya) { if (x.dicho || ya.e !== 'f') c.q = x.q; if (x.no) c.no = x.no; if (ya.e !== 'f') c.o = ulti(); manda('L', ya.id, c); nuevo.push(ya.id); }
+    else { const id = nid(); manda('L', id, { n: x.n, e: 'f', q: x.q, of: false, no: x.no, ic: null, w: yo, si: false, o: ulti() }); nuevo.push(id); }
+  }
+}
+const baja = () => { const u = $('#li .on'); u && u.scrollIntoView({ block: 'nearest' }); };
+function avisa(t, f) { const a = $('#av'); clearTimeout(tim); ($('#sem').hidden ? document.body : $('#sem')).append(a); atras = f || null; a.firstElementChild.textContent = t; a.lastElementChild.hidden = !f; a.hidden = false; tim = setTimeout(() => { a.hidden = true; }, 6000); }
+let luz = null; const despierta = async () => { try { luz && luz.release(); luz = null; if (sup) luz = await navigator.wakeLock.request('screen'); } catch { } };
+
+/* Paneles */
+const D = $('#dg'); let F = null;
+const abre = (h) => { $('#av').hidden = true; D.innerHTML = '<button type="button" class="cx" data-a="cie" aria-label="Salir sin hacer nada"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button>' + h; if (!D.open) D.showModal(); D.scrollTop = 0; D.focus(); };
+D.addEventListener('click', (e) => { if (e.target === D && e.clientY < D.getBoundingClientRect().top) D.close(); });
+D.addEventListener('close', () => { F = null; rehaz(); pinta(); semanas(); });
+function numeros(id) { const i = X(id); F = { id, q: String(i.q), virgen: true }; abre(`<div id="num"><h2>${con(i)}</h2><output>${i.q}</output></div><div class="te">${['7', '8', '9', '−', '4', '5', '6', '+', '1', '2', '3', 'Borrar', '0'].map((k) => `<button data-a="tec" data-k="${k}"${k === 'Borrar' ? ' class="t"' : ''}${k === '−' ? ' aria-label="Quitar uno"' : k === '+' ? ' aria-label="Poner uno más"' : ''}>${k}</button>`).join('')}<button class="n t" data-a="cie" style="grid-column:span 3">Listo</button></div>`); }
+function siempre(fu = []) {
+  F = { fu }; const N = S.L.filter((i) => i.e !== 'x' && (i.si || fu.includes(i.id))).sort((a, b) => a.n.localeCompare(b.n, 'es'));
+  abre(`<h2>Lo de siempre</h2><form class="po" id="ff"><input class="c" id="sn" aria-label="Nuevo en lo de siempre" placeholder="Miel, avena y pavo" autocomplete="off"><button>Poner</button></form>` + N.map((i) => (!i.si ? `<div class="sl fu" data-id="${i.id}"><span>${con(i)}</span><button data-a="svu">Volver a poner</button></div>` : `<div class="sl" data-id="${i.id}"><button data-a="sed">${con(i)}</button><button data-a="squ" aria-label="Quitar ${esc(i.n)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4 4 16"/></svg></button></div>`)).join('') + '<div class="bo"><button class="n" data-a="cie">Listo</button></div>');
+  $('#ff').onsubmit = (e) => { e.preventDefault(); const v = $('#sn').value; if (!v.trim()) return $('#sn').focus(); for (const x of lee(v)) { const k = raiz(x.n).join(' '), ya = S.L.find((i) => i.e !== 'x' && raiz(i.n).join(' ') === k); manda('L', ya ? ya.id : nid(), ya ? { si: true } : { n: x.n, e: 'h', q: 1, of: false, no: x.no, ic: null, w: yo, si: true, o: ulti() }); } siempre(F.fu); $('#sn').focus(); };
+}
+function tecla(k) {
+  const v = +F.q || 0;
+  if (k === '+' || k === '−') F.q = String(Math.min(999, Math.max(1, v + (k === '+' ? 1 : -1)))); else if (k === 'Borrar') F.q = ''; else F.q = String(+((F.virgen ? '' : F.q) + k)).slice(0, 3);
+  F.virgen = k === '+' || k === '−'; if (F.q === '0') F.q = ''; $('#num output').textContent = F.q || '–'; manda('L', F.id, { q: +F.q || 1 });
+}
+function ficha(id, vuelta) {
+  const i = X(id), h = !!vuelta, sal = () => (vuelta ? siempre(vuelta) : D.close()); F = { sal, id, q: i.q, of: !!i.of, ic: i.ic ?? null };
+  abre(`<h2>Cambiar</h2><form id="ff"><label for="fn">Qué<input class="c" id="fn" value="${esc(i.n)}" autocomplete="off"></label><label for="fo">Nota<input class="c" id="fo" value="${esc(i.no || '')}" placeholder="Marca, tamaño, tienda" autocomplete="off"></label>
+  <div class="li"${h ? ' hidden' : ''}><span>Cantidad</span><button type="button" class="b" data-a="fq" data-k="-1" aria-label="Quitar uno">−</button><output id="fq">${i.q}</output><button type="button" class="b" data-a="fq" data-k="1" aria-label="Poner uno más">+</button></div>
+  <div class="li"${h ? ' hidden' : ''}><span>Solo si hay oferta</span><button type="button" class="of" data-a="fof" aria-pressed="${F.of}" aria-label="Solo si hay oferta">${OF}</button></div>
+  <div class="li"><span>Icono: <b id="fi"></b></span><button type="button" class="b" data-a="fic" style="font-size:20px">Cambiar icono</button></div><div class="ic" id="fg" hidden></div>
+  <div class="bo"><button class="n">Guardar</button>${h ? '<button type="button" class="b" data-a="vol">Volver sin cambiar</button>' : '<button type="button" class="b" data-a="qui">Quitar de la lista</button>'}</div></form>`);
+  fic(); $('#fn').oninput = fic; $('#ff').onsubmit = (e) => { e.preventDefault(); const n = $('#fn').value.trim(); if (!n) return $('#fn').focus(); manda('L', id, { n: may(n), no: $('#fo').value.trim(), q: F.q, of: F.of, ic: F.ic }); sal(); };
+}
+function fic() { const v = F.ic === null ? icono($('#fn').value) : F.ic; $('#fi').textContent = v || 'ninguno'; if (!$('#fg').hidden) $('#fg').innerHTML = `<button type="button" data-a="pic" data-k="" aria-pressed="${!v}" aria-label="Sin icono" style="font-size:16px">sin</button>` + ICONOS.map((e) => `<button type="button" data-a="pic" data-k="${e}" aria-pressed="${e === v}">${e}</button>`).join(''); }
+
+/* Las semanas */
+function pascua(a) { const g = a % 19, c = a / 100 | 0, h = (c - (c / 4 | 0) - ((8 * c + 13) / 25 | 0) + 19 * g + 15) % 30, i = h - (h / 28 | 0) * (1 - (29 / (h + 1) | 0) * ((21 - g) / 11 | 0)), j = (a + (a / 4 | 0) + i + 2 - c + (c / 4 | 0)) % 7, l = i - j, m = 3 + ((l + 40) / 44 | 0); return new Date(a, m - 1, l + 28 - 31 * (m / 4 | 0), 12); }
+const FIJAS = { '01-01': 'Año Nuevo', '01-06': 'Reyes', '02-28': 'Andalucía', '05-01': 'Trabajo', '08-15': 'Asunción', '10-12': 'Pilar', '11-01': 'Santos', '12-06': 'Constitución', '12-08': 'Inmaculada', '12-25': 'Navidad' };
+const fiesta = (f) => { const p = pascua(+f.slice(0, 4)); return FIJAS[f.slice(5)] || (f === iso(mas(p, -3)) ? 'J. Santo' : f === iso(mas(p, -2)) ? 'V. Santo' : ''); };
+const cl = (n) => (n.w === 'M' ? 'm' : 'p'), delDia = (f) => S.N.filter((n) => n.d === f && !n.x), fin = () => iso(mas(lunes(), 13)), baul = () => S.N.filter((n) => n.d > fin() && !n.x).sort((a, b) => (a.d < b.d ? -1 : 1));
+function semanas() {
+  const l = lunes(), hoy = iso(new Date());
+  $('#dias').innerHTML = [...Array(14).keys()].map((i) => {
+    const d = mas(l, i), f = iso(d), N = delDia(f), v = N.length > 3 ? 2 : 3, F1 = fiesta(f);
+    return `<div class="d${f === hoy ? ' hoy' : f < hoy ? ' pas' : ''}${i % 7 === 5 ? ' sa' : i % 7 === 6 ? ' do' : ''}${i % 7 === 6 || F1 ? ' ro' : ''}" data-f="${f}"><button class="dn" data-a="dia" aria-label="Poner una nota el ${largo(f)}">${'LMXJVSD'[i % 7]}<b>${d.getDate()}</b><em>${F1 || (d.getDate() === 1 || !i ? d.toLocaleDateString('es-ES', { month: 'short' }) : '')}</em></button>${N.slice(0, v).map((n) => `<button class="nt ${cl(n)}" style="--l:${N.length === 1 ? 5 : N.length === 2 ? 3 : 2}" data-a="nota" data-id="${n.id}"><span>${esc(n.t)}</span></button>`).join('')}${N.length > v ? `<button class="mas" data-a="todas">y ${N.length - v} más</button>` : ''}</div>`;
+  }).join('');
+  const n = baul().length; $('#bl').innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6v28M6 20h28"/></svg>Más adelante${n ? `<span>(${n})</span>` : ''}`;
+}
+const tira = (N) => `<div class="ba">${N.map((n) => `<button class="${cl(n)}" data-a="nota" data-id="${n.id}"><small>${may(largo(n.d))}</small>${esc(n.t)}</button>`).join('')}</div>`;
+function nota(n, tit, abajo = '') {
+  F = { id: n.id, w: n.w }; const lejos = !n.id && n.d > fin();
+  abre(`<h2>${tit}</h2><form id="ff"><label for="nt">Nota<input class="c" id="nt" value="${esc(n.t)}" placeholder="Comida con tus padres" autocomplete="off"></label><label for="nd">Día<input class="c" id="nd" type="date" value="${n.d}" min="${iso(lunes())}" required></label>
+  <div class="qu" role="group" aria-label="De quién es"><button type="button" class="p" data-a="qn" data-k="P" aria-pressed="${n.w === 'P'}">Pepon</button><button type="button" class="m" data-a="qn" data-k="M" aria-pressed="${n.w === 'M'}">María</button></div>
+  <div class="bo"><button class="n">Guardar</button>${n.id ? '<button type="button" class="b" data-a="nq">Quitar</button>' : ''}</div></form>${abajo}`);
+  if (!n.id && !lejos) $('#nt').focus();
+  $('#ff').onsubmit = (e) => { e.preventDefault(); const t = $('#nt').value.trim(), d = $('#nd').value; if (!t || !d) return $(t ? '#nd' : '#nt').focus(); manda('N', F.id || nid(), { t: may(t), d, w: F.w, x: false }); D.close(); if (d > fin()) avisa('Guardada hasta el ' + largo(d)); };
+}
+
+/* Los toques */
+const HAZ = {
+  ck(id) { const i = X(id); manda('L', id, i.e === 'f' ? { e: 'c', o: ulti() } : { e: 'f' }); pinta(); },
+  of(id) { manda('L', id, { of: !X(id).of }); pinta(); }, q: numeros, ed: ficha,
+  vu(id) { manda('L', id, { e: 'f', q: 1, o: ulti() }); nuevo = [id]; pinta(); },
+  su(id) { const i = $('#que'), p = i.value.split(/(,|\sy\s)/), u = p.pop(), m = u.trim().match(/^(\d{1,3})\s/); manda('L', id, { e: 'f', q: m ? +m[1] : 1, o: ulti() }); nuevo = [id]; p.pop(); i.value = p.join('') ? p.join('') + ', ' : ''; txt = i.value; guarda(); pinta(); baja(); i.focus(); },
+  fin() { const u = conVuelta(() => { for (const i of en('c')) manda('L', i.id, { e: 'h', q: 1, of: false }); }); sup = false; despierta(); pinta(); avisa('Compra terminada', u); },
+  sup() { sup = !sup; despierta(); pinta(); $('#li').scrollTop = 0; }, tec: (i, k) => tecla(k), cie: () => D.close(),
+  fq(i, k) { F.q = Math.min(999, Math.max(1, F.q + +k)); $('#fq').textContent = F.q; }, fof(i, k, b) { F.of = !F.of; b.setAttribute('aria-pressed', F.of); },
+  fic() { $('#fg').hidden = !$('#fg').hidden; fic(); }, pic(i, k) { F.ic = k; $('#fg').hidden = true; fic(); },
+  qui() { const i = X(F.id), u = conVuelta(() => manda('L', i.id, { e: 'h', q: 1, of: false })); D.close(); avisa(i.n + ', quitado de la lista', u); },
+  siem: () => siempre(), sed: (id) => ficha(id, F.fu), vol: () => F.sal(), squ(id) { manda('L', id, { si: false }); const y = D.scrollTop; siempre([...F.fu, id]); D.scrollTop = y; }, svu(id) { manda('L', id, { si: true }); const y = D.scrollTop; siempre(F.fu); D.scrollTop = y; },
+  dia(i, k, b) { const f = b.closest('.d').dataset.f; nota({ t: '', d: f, w: yo }, may(largo(f))); }, nota(id) { nota(S.N.find((n) => n.id === id), 'Cambiar la nota'); },
+  todas(i, k, b) { const f = b.closest('.d').dataset.f; nota({ t: '', d: f, w: yo }, may(largo(f)), tira(delDia(f))); },
+  lejos() { const B = baul(); nota({ t: '', d: iso(mas(lunes(), 14)), w: yo }, 'Para más adelante', B.length ? '<h2 style="margin:22px 0 0;font-size:23px">Guardadas</h2>' + tira(B) : ''); },
+  qn(i, k) { F.w = k; for (const b of D.querySelectorAll('.qu button')) b.setAttribute('aria-pressed', b.dataset.k === k); }, nq() { const u = conVuelta(() => manda('N', F.id, { x: true })); D.close(); avisa('Nota quitada', u); },
+  deshaz() { atras && atras(); $('#av').hidden = true; },
+};
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) HAZ[b.dataset.a](b.dataset.id || b.closest('[data-id]')?.dataset.id, b.dataset.k, b); });
+$('#que').value = txt; $('#que').oninput = (e) => { txt = e.target.value; guarda(); sugiere(); };
+$('#an').onsubmit = (e) => { e.preventDefault(); const i = $('#que'); if (!i.value.trim()) return i.focus(); anade(i.value); i.value = txt = ''; guarda(); pinta(); baja(); };
+/* La unión con la Sheet: una llamada lleva la cola y trae las listas. Cada 8 s con la app a la vista; cada minuto si nadie la toca */
+let oc = false, tt = 0, falla = 0, toque = Date.now();
+const pronto = (ms) => { clearTimeout(tt); if (K) tt = setTimeout(sinc, ms); };
+async function llama(x, u, ms = 40000) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(API(u), { method: 'POST', body: JSON.stringify(x), credentials: 'omit', redirect: 'follow', signal: c.signal }); return JSON.parse(await r.text()); } finally { clearTimeout(t); } }
+async function sinc() {
+  if (!K || oc) return; clearTimeout(tt); oc = true;
+  try {
+    const r = await llama({ token: K.t, q: Q.slice(0, 60), f: hue }, K.u);
+    if (r.conectar) K = null; else if (!r.ok) throw new Error(r.error || 'sin respuesta');
+    else { const h = new Set(r.hechos); if (h.size) { for (const a of Q) if (h.has(a.i)) aplica(B, a); Q = Q.filter((a) => !h.has(a.i)); } if (r.s) B = r.s; hue = r.f; }
+    falla = 0; guarda();
+    if (!D.open) { const a = JSON.stringify(S); rehaz(); if (JSON.stringify(S) !== a || !K) { const y = $('#li').scrollTop; pinta(); semanas(); $('#li').scrollTop = y; } }
+  } catch { falla++; }
+  oc = false; estado(); pronto(Q.length && !falla ? 200 : falla ? Math.min(60000, 4000 * falla) : Date.now() - toque > 180000 ? 60000 : 8000);
+}
+function estado() {
+  const n = Q.length, e = $('#es'); $('#con').hidden = !!K; $('#li').hidden = $('#an').hidden = !K; if (sup) $('#an').hidden = true; $('#com nav').hidden = !K;
+  e.hidden = !K || falla < 2; e.textContent = n ? `Sin conexión: ${n} ${n === 1 ? 'cambio guardado' : 'cambios guardados'} en el móvil` : 'Sin conexión: se ve lo último que llegó';
+}
+async function conecta(h) {
+  const m = /[#&]c=([a-f0-9]{32})&u=(AKfy[\w-]+)/.exec(h); if (!m) return 'Ese no es un enlace de conexión';
+  try { const r = await llama({ codigo: m[1] }, m[2]); if (!r.token) return r.error || 'La Sheet no ha contestado bien'; K = { u: m[2], t: r.token, w: r.w }; yo = r.w; hue = ''; B = { L: [], N: [] }; Q = []; rehaz(); guarda(); pinta(); estado(); sinc(); avisa('Conectado: este es el móvil de ' + (yo === 'M' ? 'María' : 'Pepon')); return ''; } catch { return 'No se ha podido conectar. Mira si hay internet y prueba otra vez'; }
+}
+async function prueba(h) { const p = $('#cot'); p.textContent = 'Conectando…'; p.textContent = await conecta(h); }
+let ins = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ins = e; $('#ins').hidden = false; }); addEventListener('appinstalled', () => { $('#ins').hidden = true; });
+HAZ.insta = async () => { $('#ins').hidden = true; if (ins) { ins.prompt(); ins = null; } }; HAZ.pega = () => prueba($('#pe').value);
+HAZ.otro = () => abre('<h2>Poner la app en otro móvil</h2><p style="clear:both;font-size:22px;padding-top:10px">¿De quién es ese móvil? Sale un enlace para mandárselo. Vale un día y una sola vez.</p><div class="qu"><button class="p" data-a="inv" data-k="P" aria-pressed="true">De Pepon</button><button class="m" data-a="inv" data-k="M" aria-pressed="true">De María</button></div><div id="iv" class="bo"></div>');
+HAZ.inv = async (i, k) => { const v = $('#iv'); v.textContent = 'Haciendo el enlace…'; try { const r = await llama({ token: K.t, invita: k }, K.u); if (!r.enlace) throw 0; F = { en: r.enlace }; v.innerHTML = '<button class="n" data-a="mada">Mandar el enlace</button>'; } catch { v.textContent = 'No ha salido. Mira si hay internet y prueba otra vez'; } };
+HAZ.mada = async () => { const t = 'La app de las listas de casa. Ábrelo en tu móvil: ' + F.en; try { if (navigator.share) await navigator.share({ text: t }); else { await navigator.clipboard.writeText(t); avisa('Enlace copiado'); D.close(); } } catch { } };
+addEventListener('pointerdown', () => { toque = Date.now(); }); addEventListener('online', () => pronto(100));
+const ruta = () => { const s = location.hash === '#semanas'; $('#sem').hidden = !s; $('#com').hidden = s; $('#av').hidden = true; if (s) semanas(); };
+addEventListener('hashchange', ruta);
+let dia = iso(new Date()); const mira = () => { const d = iso(new Date()); if (d !== dia) { dia = d; semanas(); } }; const hora = () => { const d = new Date(), t = d.getHours() + ':' + pad(d.getMinutes()); if ($('#ho').textContent !== t) { $('#ho').textContent = t; mira(); } }; hora(); setInterval(hora, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { hora(); mira(); toque = Date.now(); pronto(50); if (sup) despierta(); } });
+const enl = location.hash; if (/[#&]c=/.test(enl)) { history.replaceState(null, '', location.pathname); prueba(enl); }
+pinta(); semanas(); estado(); ruta(); sinc();
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {}); navigator.storage?.persist?.().catch?.(() => {});
+</script>
+</body>
+</html>
