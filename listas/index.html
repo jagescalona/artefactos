@@ -10,7 +10,7 @@
 <style>@font-face{font-family:'Barlow Condensed';font-weight:500;src:url(letra/500.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:600;src:url(letra/600.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;src:url(letra/700.woff2) format('woff2')}</style>
 <style>
 /* Siempre clara: crema mate, sin versión oscura (Pepon, 25/12/2026) */
-:root{color-scheme:light;--bg:#f8f3e8;--ink:#101820;--sub:#5d574b;--line:#e0d7c4;--field:#ebe3d2;--P:#1f4fd8;--M:#bb8df2;--cab:#a8cfa0}
+:root{color-scheme:light;--bg:#f8f3e8;--ink:#101820;--sub:#5d574b;--line:#e0d7c4;--field:#ebe3d2;--P:#1f4fd8;--M:#bb8df2;--cab:#a8cfa0;--caja:#c9e3c3;--E:#fc8eac;--D:#ffa63d}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 21px/1.15 'Barlow Condensed','Arial Narrow',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -49,20 +49,24 @@ button,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;ba
 .lin{border-top:5px solid var(--ink);margin:22px -10px 0;padding:16px 16px 6px}.lin+.sie{padding-inline:6px}.otro{display:block;margin:30px 6px 6px;min-height:44px;color:var(--sub);text-decoration:underline}
 .va{padding:26px 6px 10px;color:var(--sub);font-size:22px}
 #su{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}#su:empty{display:none}#su button{flex:none;height:44px;padding:0 13px;background:var(--field)}
-#an{display:flex;gap:8px;padding:10px 16px;border-top:2px solid var(--ink)}
+/* La caja de apuntar, de otro color que la hoja: verde en Compra, azul en Niños (Pepon, 29/12/2026) */
+#an{display:flex;gap:8px;padding:10px 16px;border-top:2px solid var(--ink);background:var(--caja)}#com.kn{--caja:#c5def6}
 #an input{flex:1 1 0;height:52px;padding:0 12px;border:3px solid var(--ink);background:var(--bg)}#an button{height:52px;padding:0 18px;background:var(--P);color:#fff;font-weight:700}
 ::placeholder{color:var(--sub);opacity:1}
 #com nav{display:grid;grid-template-columns:repeat(3,1fr);font-size:23px;font-weight:700}#com nav a{position:relative;height:56px;display:grid;place-items:center;text-decoration:none;color:inherit;background:var(--field)}#com nav [aria-current]{background:var(--ink);color:var(--bg)}
 /* La libreta de los niños: rayas cada 46 px, el margen rojo y el check a la izquierda; las rayas se deslizan con las notas */
 #com.kn header{background:#a9cdf0}
 #ni{flex:1 1 0;overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(90deg,transparent 58px,#e58b8b 58px 60px,transparent 60px) local,repeating-linear-gradient(transparent 0 44px,#a9c3e6 44px 46px) local,var(--bg);padding-bottom:46px}
+.kf.E,.kf.D{background:repeating-linear-gradient(transparent 0 44px,#10182026 44px 46px),linear-gradient(90deg,transparent 60px,var(--k) 60px)}.kf.E{--k:var(--E)}.kf.D{--k:var(--D)}
+.kf.E.D{background:repeating-linear-gradient(transparent 0 44px,#10182026 44px 46px),linear-gradient(90deg,transparent 60px,var(--E) 60px calc(50% + 30px),var(--D) calc(50% + 30px))}.kf.he2.E,.kf.he2.D{--E:#fdd5de;--D:#ffdfb8}
+.nin{display:flex;align-items:center;gap:22px}.nin button{display:flex;align-items:center;gap:8px;min-height:44px;font-size:21px;font-weight:600}.nin i{width:34px;height:34px;border:3px solid var(--ink);background:var(--c);display:grid;place-items:center}.nin svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:3.8;visibility:hidden}.nin [aria-pressed=true] svg{visibility:visible}
 .kf{display:grid;grid-template-columns:58px minmax(0,1fr) 40px;min-height:46px}.kf>button{min-height:46px}
 .kf .ck{display:grid;place-items:center;align-self:start;height:46px}.kf .ck i{width:28px;height:28px}
 .kf .kt{font-size:25px;line-height:46px;text-align:start;padding:5px 4px 0 12px;margin-bottom:-5px;overflow-wrap:anywhere;white-space:pre-line}
 .kf>b{width:26px;height:26px;margin:11px 0 0 6px;display:grid;place-items:center;font-size:17px;background:var(--c);color:var(--t)}
 .kf.he2{color:var(--sub)}.he2 .kt{text-decoration:line-through}.he2 .ck i{background:var(--ink);color:var(--bg)}.he2 .ck svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3.4}.kf.he2>b{opacity:.55}
 #ni .va{padding:0 16px 0 72px;line-height:46px}
-#kn{display:flex;gap:8px;padding:10px 16px;border-top:2px solid var(--ink)}#kn input{flex:1 1 0;height:52px;padding:0 12px;border:3px solid var(--ink);background:var(--bg)}#kn button{height:52px;padding:0 18px;background:var(--P);color:#fff;font-weight:700}
+#kn{display:flex;flex-wrap:wrap;gap:4px 8px;padding:10px 16px 4px;border-top:2px solid var(--ink);background:var(--caja)}#kn .nin{flex-basis:100%}#kn input{flex:1 1 0;height:52px;padding:0 12px;border:3px solid var(--ink);background:var(--bg)}#kn>button{height:52px;padding:0 18px;background:var(--P);color:#fff;font-weight:700}
 /* Lo nuevo del otro, sin ver todavía */
 [data-nu]::after{content:attr(data-nu);position:absolute;top:3px;right:2px;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:#d6231a;color:#fff;font-size:17px;line-height:24px;text-align:center}
 </style>
@@ -76,7 +80,7 @@ button,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;ba
   <div id="su" aria-label="De lo de siempre"></div>
   <form id="an"><input id="que" aria-label="Qué falta" placeholder="Leche, 6 huevos y 2 de pan" autocomplete="off" enterkeyhint="send"><button>Añadir</button></form>
   <main id="ni" hidden></main>
-  <form id="kn" hidden><input id="kq" aria-label="Nota nueva de los niños" placeholder="Nota nueva" autocomplete="off" enterkeyhint="send"><button>Añadir</button></form>
+  <form id="kn" hidden><input id="kq" aria-label="Nota nueva de los niños" placeholder="Nota nueva" autocomplete="off" enterkeyhint="send"><button>Añadir</button><div class="nin" id="kg" role="group" aria-label="De qué color"></div></form>
   <nav aria-label="Pantallas"><a href="#compra">Compra</a><a href="#semanas">Semanas</a><a href="#ninos">Niños</a></nav>
 </div>
 
@@ -144,8 +148,8 @@ const lunes = () => { const h = new Date(); h.setHours(12, 0, 0, 0); return mas(
 /* K: la llave de este móvil. B: lo último que dijo la Sheet. Q: los cambios por mandar. S: lo que se ve, B con Q encima */
 const KEY = 'listas-2', lim = (x) => JSON.parse(JSON.stringify(x));
 let G; try { G = JSON.parse(localStorage.getItem(KEY)); } catch { }
-let { K = null, B = { L: [], N: [] }, Q = [], f: hue = '', txt = '', kx = '', nu = {}, V = [] } = G || {}, tab = 'compra', S, rev = null, yo = K?.w || 'P';
-const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify({ K, B, Q, f: hue, txt, kx, nu, V })); } catch { } };
+let { K = null, B = { L: [], N: [] }, Q = [], f: hue = '', txt = '', kx = '', kg = '', nu = {}, V = [] } = G || {}, tab = 'compra', S, rev = null, yo = K?.w || 'P';
+const guarda = () => { try { localStorage.setItem(KEY, JSON.stringify({ K, B, Q, f: hue, txt, kx, kg, nu, V })); } catch { } };
 function aplica(s, a) { const x = s[a.t].find((i) => i.id === a.id); if (x) Object.assign(x, a.c); else if (a.c.n || a.c.t) s[a.t].push({ id: a.id, ...a.c }); }
 function rehaz() { S = lim(B); S.K = S.K || []; for (const a of Q) aplica(S, a); S.L.sort((a, b) => a.o - b.o); }
 rehaz();
@@ -229,16 +233,21 @@ function ficha(id, vuelta) {
 }
 function fic() { const v = F.ic === null ? icono($('#fn').value) : F.ic; $('#fi').textContent = v || 'ninguno'; if (!$('#fg').hidden) $('#fg').innerHTML = `<button type="button" data-a="pic" data-k="" aria-pressed="${!v}" aria-label="Sin icono" style="font-size:16px">sin</button>` + ICONOS.map((e) => `<button type="button" data-a="pic" data-k="${e}" aria-pressed="${e === v}">${e}</button>`).join(''); }
 
+/* El color: rosa flamenco si la nota nombra a Eva, naranja si a David; lo que se marque a mano manda. En la Sheet, vacío es «por el nombre» */
+const porNombre = (t) => { const p = quita(t || '').split(/[^a-z0-9]+/); return (p.includes('eva') ? 'E' : '') + (p.includes('david') ? 'D' : ''); }, color = (g, t) => (!g ? porNombre(t) : g === '-' ? '' : g);
+const cuadros = (g, t) => { const c = color(g, t); return [['E', 'Eva'], ['D', 'David']].map(([k, n]) => `<button type="button" data-a="col" data-k="${k}" aria-pressed="${c.includes(k)}"><i style="--c:var(--${k})">${VI}</i>${n}</button>`).join(''); };
+const cambiaColor = (g, t, k) => { const c = color(g, t), z = ['E', 'D'].filter((x) => (x === k) !== c.includes(x)).join(''); return z === porNombre(t) ? '' : z || '-'; };
 /* La libreta: las activas y, debajo, las tachadas; en las dos, la última arriba */
 function ninos() {
-  const f = (i) => `<div class="kf${i.h ? ' he2' : ''}${nuevo.includes(i.id) ? ' on' : ''}" data-id="${i.id}"><button class="ck" data-a="kc" aria-pressed="${!!i.h}" aria-label="${i.h ? 'Recuperar' : 'Tachar'}: ${esc(i.t)}"><i>${i.h ? VI : ''}</i></button><button class="kt" data-a="ke">${esc(i.t)}</button><b class="${cl(i)}" aria-label="${i.w === 'M' ? 'María' : 'Pepon'}">${i.w}</b></div>`;
+  const f = (i) => `<div class="kf${i.h ? ' he2' : ''}${[...color(i.g, i.t)].map((k) => ' ' + k).join('')}${nuevo.includes(i.id) ? ' on' : ''}" data-id="${i.id}"><button class="ck" data-a="kc" aria-pressed="${!!i.h}" aria-label="${i.h ? 'Recuperar' : 'Tachar'}: ${esc(i.t)}"><i>${i.h ? VI : ''}</i></button><button class="kt" data-a="ke">${esc(i.t)}</button><b class="${cl(i)}" aria-label="${i.w === 'M' ? 'María' : 'Pepon'}">${i.w}</b></div>`;
   const O = [...S.K].sort((a, b) => b.o - a.o), y = $('#ni').scrollTop;
   $('#ni').innerHTML = O.filter((i) => !i.h).map(f).join('') + O.filter((i) => i.h).map(f).join('') || '<p class="va">Nada apuntado</p>'; $('#ni').scrollTop = y;
 }
 function notaK(id) {
-  const i = S.K.find((x) => x.id === id); F = { id, w: i.w };
-  abre(`<h2>Cambiar la nota</h2><form id="ff"><label for="kz">Nota<textarea class="c" id="kz" rows="4" style="height:auto;padding:10px 12px;resize:none;font-family:inherit;font-weight:500;color:inherit;border-radius:0">${esc(i.t)}</textarea></label><div class="qu" role="group" aria-label="De quién es"><button type="button" class="p" data-a="qn" data-k="P" aria-pressed="${i.w === 'P'}">Pepon</button><button type="button" class="m" data-a="qn" data-k="M" aria-pressed="${i.w === 'M'}">María</button></div><div class="bo"><button class="n">Guardar</button></div></form>`);
-  $('#ff').onsubmit = (e) => { e.preventDefault(); const t = $('#kz').value.trim(); if (!t) return $('#kz').focus(); manda('K', id, { t: may(t), w: F.w }); D.close(); };
+  const i = S.K.find((x) => x.id === id); F = { id, w: i.w, g: i.g || '' };
+  abre(`<h2>Cambiar la nota</h2><form id="ff"><label for="kz">Nota<textarea class="c" id="kz" rows="4" style="height:auto;padding:10px 12px;resize:none;font-family:inherit;font-weight:500;color:inherit;border-radius:0">${esc(i.t)}</textarea></label><div class="nin" id="fk" role="group" aria-label="De qué color" style="margin-top:10px">${cuadros(i.g, i.t)}</div><div class="qu" role="group" aria-label="De quién es"><button type="button" class="p" data-a="qn" data-k="P" aria-pressed="${i.w === 'P'}">Pepon</button><button type="button" class="m" data-a="qn" data-k="M" aria-pressed="${i.w === 'M'}">María</button></div><div class="bo"><button class="n">Guardar</button></div></form>`);
+  $('#kz').oninput = () => { $('#fk').innerHTML = cuadros(F.g, $('#kz').value); };
+  $('#ff').onsubmit = (e) => { e.preventDefault(); const t = $('#kz').value.trim(); if (!t) return $('#kz').focus(); manda('K', id, { t: may(t), w: F.w, g: F.g }); D.close(); };
 }
 
 /* Las semanas */
@@ -268,6 +277,7 @@ function nota(n, tit, abajo = '') {
 const HAZ = {
   ck(id) { const i = X(id); manda('L', id, i.e === 'f' ? { e: 'c', o: ulti() } : { e: 'f' }); pinta(); },
   kc(id) { const i = S.K.find((x) => x.id === id); manda('K', id, { h: !i.h, o: ulti() }); ninos(); }, ke: notaK,
+  col(i, k) { if (D.open) { F.g = cambiaColor(F.g, $('#kz').value, k); $('#fk').innerHTML = cuadros(F.g, $('#kz').value); } else { kg = cambiaColor(kg, kx, k); guarda(); $('#kg').innerHTML = cuadros(kg, kx); } },
   of(id) { manda('L', id, { of: !X(id).of }); pinta(); }, q: numeros, ed: ficha,
   vu(id) { manda('L', id, { e: 'f', q: 1, o: ulti() }); nuevo = [id]; pinta(); },
   su(id) { const i = $('#que'), p = i.value.split(/(,|\sy\s)/), u = p.pop(), m = u.trim().match(/^(\d{1,3})\s/); manda('L', id, { e: 'f', q: m ? +m[1] : 1, o: ulti() }); nuevo = [id]; p.pop(); i.value = p.join('') ? p.join('') + ', ' : ''; txt = i.value; guarda(); pinta(); baja(); i.focus(); },
@@ -285,8 +295,9 @@ const HAZ = {
 };
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) HAZ[b.dataset.a](b.dataset.id || b.closest('[data-id]')?.dataset.id, b.dataset.k, b); });
 $('#que').value = txt; $('#que').oninput = (e) => { txt = e.target.value; guarda(); sugiere(); };
-$('#kq').value = kx; $('#kq').oninput = (e) => { kx = e.target.value; guarda(); };
-$('#kn').onsubmit = (e) => { e.preventDefault(); const i = $('#kq'), t = i.value.trim(); if (!t) return i.focus(); const id = nid(); manda('K', id, { t: may(t), h: false, w: yo, o: ulti() }); i.value = kx = ''; guarda(); nuevo = [id]; pinta(); $('#ni').scrollTop = 0; };
+$('#kq').value = kx; $('#kg').innerHTML = cuadros(kg, kx); $('#kq').oninput = (e) => { kx = e.target.value; guarda(); $('#kg').innerHTML = cuadros(kg, kx); };
+$('#kg').onpointerdown = (e) => e.preventDefault();   // que no se vaya el teclado al marcar un color
+$('#kn').onsubmit = (e) => { e.preventDefault(); const i = $('#kq'), t = i.value.trim(); if (!t) return i.focus(); const id = nid(); manda('K', id, { t: may(t), h: false, w: yo, o: ulti(), g: kg }); i.value = kx = kg = ''; guarda(); $('#kg').innerHTML = cuadros('', ''); nuevo = [id]; pinta(); $('#ni').scrollTop = 0; };
 $('#an').onsubmit = (e) => { e.preventDefault(); const i = $('#que'); if (!i.value.trim()) return i.focus(); anade(i.value); i.value = txt = ''; guarda(); pinta(); baja(); };
 /* La unión con la Sheet: una llamada lleva la cola y trae las listas. Cada 8 s con la app a la vista; cada minuto si nadie la toca */
 let oc = false, tt = 0, falla = 0, toque = Date.now();
@@ -294,11 +305,11 @@ const pronto = (ms) => { clearTimeout(tt); if (K) tt = setTimeout(sinc, ms); };
 async function llama(x, u, ms = 40000) { const c = new AbortController(), t = setTimeout(() => c.abort(), ms); try { const r = await fetch(API(u), { method: 'POST', body: JSON.stringify(x), credentials: 'omit', redirect: 'follow', signal: c.signal }); return JSON.parse(await r.text()); } finally { clearTimeout(t); } }
 async function sinc() {
   if (!K || oc) return; clearTimeout(tt); oc = true;
-  let vi = [];
+  let vi = []; const an = K.a;
   try {
     const r = await llama({ token: K.t, q: Q.slice(0, 60), f: hue, visto: (vi = [...V]) }, K.u);
     if (r.conectar) K = null; else if (!r.ok) throw new Error(r.error || 'sin respuesta');
-    else { const h = new Set(r.hechos); if (h.size) { for (const a of Q) if (h.has(a.i)) aplica(B, a); Q = Q.filter((a) => !h.has(a.i)); } if (r.s) B = r.s; hue = r.f; V = V.filter((t) => !vi.includes(t)); nu = r.nu || {}; for (const t of V) delete nu[t]; }
+    else { const h = new Set(r.hechos); if (h.size) { for (const a of Q) if (h.has(a.i)) aplica(B, a); Q = Q.filter((a) => !h.has(a.i)); } if (r.s) B = r.s; hue = r.f; V = V.filter((t) => !vi.includes(t)); nu = r.nu || {}; for (const t of V) delete nu[t]; if (r.av === true) { K.a = K.a || 1; $('#avi').hidden = true; } else if (r.av === false && K.a === an) { if (an) { K.m = an; delete K.a; } if (Date.now() - ulav > 300000 || an) { ulav = Date.now(); apuntaAvisos(); } } }
     falla = 0; guarda();
     if (!D.open) { const a = JSON.stringify(S); rehaz(); if (JSON.stringify(S) !== a || !K) { const y = $('#li').scrollTop; pinta(); semanas(); $('#li').scrollTop = y; } }
   } catch { falla++; }
@@ -331,16 +342,22 @@ function mirada() {
   const n = (nu.N || 0) + (nu.K || 0); try { (n ? navigator.setAppBadge?.(n) : navigator.clearAppBadge?.())?.catch?.(() => {}); } catch { }
 }
 const puesta = () => matchMedia('(display-mode: standalone)').matches, AV = 'Notification' in window && 'PushManager' in window;
+/* La banda sale solo si la Sheet no tiene la dirección de este móvil: al abrir la app instalada, Android dice a veces «sin preguntar» aunque
+   ya esté activado (29/12/2026). Si de verdad se pierde el permiso, la dirección muere, el script la olvida y la banda vuelve */
+var apu = false, ulav = 0;   // K.a: la dirección que tiene la Sheet; K.m: la que ha olvidado, que no se repite
 async function apuntaAvisos(pide) {
-  $('#avi').hidden = true; if (!K || !AV || !puesta()) return;
-  if (!pide && Notification.permission === 'default') { $('#avi').hidden = false; return; }
+  if (apu) return; if (!K || !AV || !puesta()) { $('#avi').hidden = true; return; }
+  if (!pide && Notification.permission === 'default') { $('#avi').hidden = !!K.a; return; }
+  $('#avi').hidden = true; apu = true; try { await ponAvisos(pide); } finally { apu = false; }
+}
+async function ponAvisos(pide) {
   if (pide && await Notification.requestPermission() !== 'granted') return avisa('Sin permiso no hay avisos. Se cambia en los ajustes del móvil, en las notificaciones de Listas');
   if (Notification.permission !== 'granted') return;
   try {
     const g = await SW, c = await caches.open('llave-listas'); await c.put('llave', new Response(JSON.stringify({ u: API(K.u), t: K.t })));
-    let p = await g.pushManager.getSubscription();
+    let p = await g.pushManager.getSubscription(); if (p && K.m === p.endpoint) { await p.unsubscribe(); p = null; }
     if (!p) { const r = await llama({ token: K.t, clave: 1 }, K.u); p = await g.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: r.clave }); }
-    if (K.a !== p.endpoint) { const r = await llama({ token: K.t, aviso: p.endpoint }, K.u); if (!r.ok) throw 0; K.a = p.endpoint; guarda(); }
+    if (K.a !== p.endpoint) { const r = await llama({ token: K.t, aviso: p.endpoint }, K.u); if (!r.ok) throw 0; K.a = p.endpoint; delete K.m; guarda(); }
     if (pide) avisa('Hecho: el icono avisará de lo nuevo en Semanas y en Niños');
   } catch { if (pide) { avisa('No se han podido activar. Prueba otra vez en un rato'); $('#avi').hidden = false; } }
 }
