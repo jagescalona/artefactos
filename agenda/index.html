@@ -154,6 +154,32 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--sub)
 .hz .ho{display:flex;align-items:center;gap:6px;padding-inline-end:8px;font-size:12.5px;line-height:1;white-space:nowrap}.hz .ho small{font-size:12.5px;gap:2px}.hz .ho svg{width:13px;height:13px}
 .hz .px{font-size:12.5px;padding:3px 5px;margin:0}.hz .ok.pe::after{font-size:13px}.hz .ok.pe.tr::after{font-size:11px;padding-top:6px}
 </style>
+<style>
+/* La libreta: las tareas rápidas de Dia. Cerrada, un botón como el «+», a la izquierda, con un punto rojo por tarea (tres, tres o más); abierta, casi toda la pantalla */
+#lib{position:absolute;left:max(16px,calc(50% - 324px));bottom:calc(100% + 14px);width:64px;height:64px;border-radius:20px;background:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 5px var(--bg)}#lib[hidden]{display:none}#lib>svg{width:40px;height:40px;stroke-width:1.500}
+#lib span{position:absolute;inset:0 -8px 0 auto;display:flex;flex-direction:column;justify-content:center;gap:1px}#lib span i{width:17px;height:17px;border-radius:50%;background:#e8241a;border:2.500px solid var(--bg)}
+.arr #lib{visibility:hidden}body #av{inset:auto max(12px,calc(50% - 324px)) calc(160px + env(safe-area-inset-bottom,0px))}
+.ap #lib{width:50px;height:50px;border-radius:16px;left:max(10px,env(safe-area-inset-left,0px));bottom:calc(100% + 9px);box-shadow:0 0 0 4px var(--bg)}.ap #lib>svg{width:32px;height:32px}.ap #lib span i{width:15px;height:15px}body.ap #av{inset:auto auto calc(46px + env(safe-area-inset-bottom,0px)) calc(max(10px,env(safe-area-inset-left,0px)) + 60px);width:min(560px,calc(100% - 140px))}body #lb #av{position:absolute;inset:auto 12px 12px;width:auto}
+#lb{--al:46px;--hj:light-dark(#fffdf3,#25222b);--ry:light-dark(#b9d0f0,#445273);inset:0;margin:auto;width:calc(100% - 20px);max-width:660px;height:calc(100% - 28px);max-height:none;padding:10px 0 0;background:none;border-radius:0;overflow:hidden}
+#lb[open]{display:grid;animation:abre .2s ease-out;transform-origin:42px calc(100% - 100px)}@keyframes abre{from{transform:scale(.12);opacity:.4}}@media (prefers-reduced-motion:reduce){#lb[open]{animation:none}}
+#lb::before{content:"";position:absolute;inset:0 10px auto;height:26px;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='26'%3E%3Ccircle cx='12' cy='20' r='4.500' fill='%231d1a22' fill-opacity='.6'/%3E%3Cpath d='M12 2.500V20' stroke='%23a5a0b0' stroke-width='4.400' stroke-linecap='round'/%3E%3Cpath d='M11 3.500V19' stroke='%23fff' stroke-opacity='.7' stroke-width='1.300' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/24px 26px round}
+.hj{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding-top:23px;border-radius:12px;overflow:hidden;background:linear-gradient(90deg,transparent 51px,#e58b8b 51px 53px,transparent 53px),var(--hj)}
+#mi{display:grid;grid-template-columns:51px minmax(0,1fr) minmax(0,1fr) 58px;border-top:1.500px solid var(--ry);border-bottom:4px solid var(--ink)}#mi .rh{height:52px;margin-inline-start:2px;background:#cfe2f3;color:var(--n);font-size:22px;font-weight:700}#mi .rh+.rh{border-inline-start:2px solid var(--ink)}#mi .rh svg{color:var(--n);width:24px;height:24px;opacity:.55}#mi .rc{height:52px}#lx{display:grid;place-items:center}#lx svg{width:30px;height:30px;stroke-width:3}
+#lr{overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}.rr{flex:1 0 var(--al);border-top:1.500px solid var(--ry);background:repeating-linear-gradient(transparent 0 calc(var(--al) - 1.500px),var(--ry) calc(var(--al) - 1.500px) var(--al))}
+.rg{flex:none;display:grid;grid-template-columns:51px minmax(0,1fr) auto auto;min-height:var(--al);border-top:1.500px solid var(--ry)}#ls>.rg:first-child,#ls:empty+.rg{border-top:0}
+.rc{display:grid;place-items:center;height:var(--al)}.rc i{width:25px;height:25px;border:2.500px solid var(--ink);border-radius:5px;background:var(--hj)}
+.rt{text-align:start;font-size:18px;font-weight:500;line-height:24px;padding:11px 4px 10px 13px;overflow-wrap:anywhere}.rt.no{color:var(--sub);font-weight:400}
+.rh,.rd{position:relative;display:grid;place-items:center;height:var(--al);cursor:pointer}.rh{min-width:46px;padding-inline:5px;font-weight:500;font-variant-numeric:tabular-nums}.rh svg{width:21px;height:21px;color:var(--sub);opacity:.75}
+.rd{padding:0 9px 0 5px}.rd b{display:flex;align-items:center;gap:5px;height:28px;padding:0 8px 0 11px;border-radius:14px;background:var(--c);color:var(--t);font-size:16px;font-weight:500}.rd b::after{content:"";border:4.500px solid transparent;border-top:5.500px solid;border-bottom:0}
+.rh input,.rd select{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;border:0;padding:0;font-size:16px;cursor:pointer}.rh input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0}
+.rh:has(:focus-visible),.rd:has(:focus-visible){outline:3px solid var(--ink);outline-offset:-3px}
+.nu{grid-template-columns:51px minmax(0,1fr)}.nu .rc i{opacity:.28}#apn{width:100%;height:var(--al);border:0;border-radius:0;outline:0;background:none;color:inherit;font:inherit;font-size:18px;font-weight:500;padding:0 12px 0 13px}#apn::placeholder{color:var(--sub);opacity:1;font-weight:400}.nu:focus-within{background:light-dark(#fff3b8,#3a3524)}
+#dl .ds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#dl .ds button{min-height:46px;border-radius:12px;background:var(--field);font-size:15px;font-weight:500}#dl .ds [aria-pressed=true]{background:var(--c);color:var(--t);font-weight:700}
+.ap #lb{--al:40px;height:calc(100% - 12px);padding-top:8px}.ap #mi .rh,.ap #mi .rc{height:42px}.ap .hj{padding-top:20px}.ap .rt{padding-block:8px 7px}
+</style>
+<dialog id="lb" tabindex="-1" aria-label="Tareas rápidas"><div class="hj"><div id="mi"><button class="rc" data-a="mq" aria-label="Vaciar las dos horas"><i></i></button><label class="rh"><span></span><input type="time" data-m="a" aria-label="Primera hora de «Mira tus tareas»"></label><label class="rh"><span></span><input type="time" data-m="b" aria-label="Segunda hora de «Mira tus tareas»"></label><button id="lx" aria-label="Cerrar la libreta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div id="lr"><div id="ls"></div><div class="rg nu"><span class="rc"><i></i></span><input id="apn" placeholder="Apuntar algo rápido" aria-label="Apuntar una tarea rápida" autocomplete="off" enterkeyhint="done" maxlength="300"></div><div class="rr"></div></div></div></dialog>
+<dialog id="dl" tabindex="-1" aria-label="El renglón"></dialog>
 <main id="m" tabindex="-1"><div class="w" id="v"></div></main>
 <div id="sin" hidden><div><img src="iconos/icono-192.png" alt=""><h1>Conecta la agenda con tu Sheet</h1><ol><li>Abre tu Sheet TAREAS en este móvil.</li><li>En la pestaña Trainer, marca la casilla «Dame un código».</li><li>Toca el enlace que sale debajo.</li></ol><p id="sip" role="status"></p>
 <label class="l" for="sii">Si el enlace no se abre aquí, cópialo y pégalo:</label><input class="c" id="sii" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://artefactos…"><button class="pr" id="sib">Conectar</button></div></div>
@@ -173,7 +199,7 @@ details summary{min-height:44px;display:flex;align-items:center;color:var(--sub)
 #av span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:16px;line-height:1.25}#av button{flex:none;min-height:44px;padding:0 12px;font-weight:700;text-decoration:underline}
 
 </style>
-<footer id="pie"><button id="mas" aria-label="Tarea nueva"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><nav aria-label="Pestañas" id="tabs"></nav></footer>
+<footer id="pie"><button id="lib" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4" width="17" height="18" rx="2" fill="#fffdf3" stroke="#1d1a22"/><path d="M8.300 7.500V22" stroke="#e06666" stroke-width="1.300"/><path d="M10.500 11.500h7.500M10.500 15h7.500M10.500 18.500h5" stroke="#5f86c4"/><path d="M7 2v4M10.350 2v4M13.700 2v4M17 2v4" stroke="#8b8797" stroke-width="1.900"/></svg><span></span></button><button id="mas" aria-label="Tarea nueva"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><nav aria-label="Pestañas" id="tabs"></nav></footer>
 <div id="av" role="status" hidden><span></span><button></button></div>
 
 <style>
@@ -269,6 +295,8 @@ let B=G0.b||VACIA(),Q=G0.q||[],K=G0.k||null,hue=G0.f||'',cal=!!G0.cal,E=null,vol
 /* K: {u, t, s}: la dirección del script, la llave de este móvil y la Sheet. hue: la huella de lo último que mandó la Sheet */
 const guarda=()=>mem.set(CL,{b:B,q:Q,k:K,f:hue,cal});
 const en=(s,id)=>s.tareas.find(t=>t.id===id),enr=(s,id)=>s.tr.find(r=>r.id===id);
+/* La libreta: cada renglón es su fila de Dia (f). Como no lleva id, cada orden dice también el texto que había (v) */
+const reng=(s,a)=>{const L=s.ap||[];return L.find(r=>r.f===a.f&&r.n===a.v)||a.v&&L.find(r=>r.n===a.v)};
 /* Las órdenes. Cada una vale igual para lo que se ve y para la copia de la Sheet; son las del script, con «tr» para los círculos */
 const H={
  crear:(s,a)=>{if(!en(s,a.t.id))s.tareas.push({...a.t})},
@@ -279,7 +307,12 @@ const H={
  tr:(s,a)=>{const r=enr(s,a.id);if(r)r.di[a.dia]=Math.max(0,(r.di[a.dia]||0)+a.d)},
  trc:(s,a)=>{const r=enr(s,a.id);if(r)Object.assign(r,clona(a.c))},
  trn:(s,a)=>{H.trq(s,{id:a.r.id});s.tr.push(clona(a.r));s.tr.sort((x,y)=>x.id-y.id)},
- trq:(s,a)=>{s.tr=s.tr.filter(r=>r.id!==a.id)}};
+ trq:(s,a)=>{s.tr=s.tr.filter(r=>r.id!==a.id)},
+ apm:(s,a)=>{const m=s.mi||['',''];s.mi=[a.c.a??m[0],a.c.b??m[1]]},
+ apn:(s,a)=>{s.ap=[...s.ap||[],{f:a.f,n:a.n,h:a.h||'',d:a.d||'H'}].sort((x,y)=>x.f-y.f)},
+ ape:(s,a)=>{const r=reng(s,a);if(r)Object.assign(r,a.c)},
+ aph:(s,a)=>{const r=reng(s,a);if(r)s.ap=s.ap.filter(x=>x!==r)},
+ apq:(s,a)=>H.aph(s,a)};
 const rehaz=()=>{E=clona(B);for(const a of Q)H[a.op](E,a)};rehaz();
 const T=id=>en(E,id),R=id=>enr(E,id),lunes=()=>{const h=de(dhoy());return mas(-((h.getDay()+6)%7),h)},llevo=r=>{if(r.pe!=='s')return r.di[dhoy()]||0;const a=lunes();return Object.keys(r.di).reduce((n,f)=>f>=a&&f<=dhoy()?n+r.di[f]:n,0)},por=(a,b)=>a.o-b.o,ultimo=()=>Math.max(Date.now(),E.tareas.reduce((m,t)=>Math.max(m,t.o),0)+1);
 const nid=()=>Date.now().toString(36)+Math.floor(Math.random()*1e9).toString(36);
@@ -306,7 +339,7 @@ async function llama(x,u=K?.u,ms=60000){const c=new AbortController,t=setTimeout
  try{const r=await fetch(API(u),{method:'POST',body:JSON.stringify(x),credentials:'omit',redirect:'follow',signal:c.signal});return JSON.parse(await r.text())}
  catch(e){throw new Error(!navigator.onLine?'sin internet':e.name==='AbortError'?'tarda demasiado':'no contesta')}finally{clearTimeout(t)}}
 const CAMF=['n','l','p','f','h','r','d','c'];
-const firma=s=>JSON.stringify([s.tareas.map(t=>[t.id,t.o,t.prop,...CAMF.map(k=>t[k])].join('|')).sort(),s.tr.map(r=>[r.id,r.n,r.v,r.pe||'d',r.mx,r.al,Object.entries(r.di).filter(x=>x[1]).sort()]),s.hechas.map(h=>h.id+h.cu).sort()]);
+const firma=s=>JSON.stringify([s.tareas.map(t=>[t.id,t.o,t.prop,...CAMF.map(k=>t[k])].join('|')).sort(),s.tr.map(r=>[r.id,r.n,r.v,r.pe||'d',r.mx,r.al,Object.entries(r.di).filter(x=>x[1]).sort()]),s.hechas.map(h=>h.id+h.cu).sort(),s.mi,s.ap?.map(r=>[r.f,r.n,r.h,r.d])]);
 function deSheet(){const a=firma(E);rehaz();guarda();if(firma(E)!==a){if(G||document.activeElement?.matches?.('#v input'))pend=true;else pinta()}}
 const pronto=ms=>{clearTimeout(tim);if(K)tim=setTimeout(sinc,ms)};
 async function sinc(){if(!K||oc)return;clearTimeout(tim);oc=true;estado();const q=Q.slice(0,40);volando=q.length;for(const a of q)a.z=1;if(q.length)guarda();
@@ -362,7 +395,8 @@ function pinta(){hz=GI.matches&&V!=='L'&&!busca;nc=P.filter(p=>p[0]===V).length;
   +(V==='D'&&X.length?`<details><summary>Hechas hoy: ${X.length}</summary>${X.map(t=>`<div class="he"><span>${esc(t.n)}</span><button data-a="vuelve" data-i="${E.hechas.indexOf(t)}">Recuperar</button></div>`).join('')}</details>`:'')}
  const ab=$('#v details')?.open;$('#v').innerHTML=h;if(ab&&$('#v details'))$('#v details').open=true;
  for(const d of document.querySelectorAll('.dh'))if(d.offsetWidth<30)d.style.visibility='hidden';
- for(const d of document.querySelectorAll('.da')){const x=d.firstElementChild;d.lastElementChild.hidden=!(x.scrollWidth>x.clientWidth+1||T(d.closest('.t').dataset.id)?.d.includes('\n'))}}
+ for(const d of document.querySelectorAll('.da')){const x=d.firstElementChild;d.lastElementChild.hidden=!(x.scrollWidth>x.clientWidth+1||T(d.closest('.t').dataset.id)?.d.includes('\n'))}
+ pintaL()}
 GI.addEventListener('change',()=>{if(G)pend=true;else{pinta();m.scrollTop=0}});
 const reloj=()=>{const d=new Date;$('#tit').textContent=fL(d,{weekday:'long',day:'numeric'}).replace(',','');$('#ho').textContent=pad(d.getHours())+':'+pad(d.getMinutes());
  $('#bc').innerHTML=`<svg viewBox="0 0 32 32" stroke-width="2"><rect x="3" y="6" width="26" height="23" rx="3.500" fill="#fff"/><path d="M3 13V9.500A3.500 3.500 0 0 1 6.500 6h19A3.500 3.500 0 0 1 29 9.500V13z" fill="#e06666"/><path d="M10 3v5M22 3v5"/><text x="16" y="25.500" text-anchor="middle" font-size="12" font-weight="700" fill="#1d1a22" stroke="none">${d.getDate()}</text></svg>`};
@@ -423,6 +457,37 @@ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){V=b.dataset.v;si
 $('#ci').onclick=()=>{if(G)return;cic=!cic;const n=E.tareas.filter(cicl).length;$('#ci').setAttribute('aria-pressed',cic);pinta();avisa(!n?'No hay cíclicas, aparte de las de hoy':cic?n>1?`Se ven las ${n} cíclicas`:'Se ve la cíclica':n>1?`Ocultas las ${n} cíclicas. Las de hoy se quedan`:'Oculta la cíclica. Las de hoy se quedan')};
 $('#bq').onclick=()=>{if($('#bus').hidden){$('#bus').hidden=false;$('#bq').setAttribute('aria-expanded',true);$('#q').focus()}else{cierraBusca();pinta()}};
 $('#q').oninput=e=>{busca=e.target.value.trim();pinta()};
+
+/* === La libreta: las tareas rápidas de Dia (L:O) y, arriba, las dos horas de «Mira tus tareas» (M1 y N1) === */
+/* DR: lo que se elige en la Sheet, con sus colores. H suena cada día; una letra, una vez, el próximo día así */
+const DR={H:['Cada día','#b10202','#ffcfc9'],L:['Lunes','#11734b','#d4edbc'],M:['Martes','#11734b','#d4edbc'],X:['Miércoles','#11734b','#d4edbc'],J:['Jueves','#11734b','#d4edbc'],V:['Viernes','#11734b','#d4edbc'],S:['Sábado','#0a53a8','#bfe0f6'],D:['Domingo','#0a53a8','#bfe0f6']};
+let LI=[],quieto=false,pL=false,RG=null;const lb=$('#lb'),apn=$('#apn');
+function pintaL(){const L=E.ap,b=$('#lib');b.hidden=!L;if(!L){if(lb.open)lb.close();return}
+ const n=L.length;b.lastElementChild.innerHTML='<i></i>'.repeat(Math.min(3,n));b.setAttribute('aria-label',`Abrir la libreta: ${n} ${n===1?'tarea rápida':'tareas rápidas'}`);
+ if(quieto||document.activeElement?.matches?.('#ls input,#ls select,#mi input')){pL=true;return}pL=false;
+ for(const i of lb.querySelectorAll('[data-m]')){const h=E.mi?.[i.dataset.m==='a'?0:1]||'';i.value=h;i.previousElementSibling.innerHTML=h||ic.c}
+ LI=L.map(r=>({...r}));$('#ls').innerHTML=LI.map((r,i)=>`<div class="rg" data-r="${i}"><button class="rc" data-a="aph" aria-label="Hecha: ${esc(r.n)}"><i></i></button><button class="rt${r.n?'':' no'}" data-a="rgf">${esc(r.n)||'sin texto'}</button><label class="rh">${r.h||ic.c}<input type="time" data-a="rh" value="${r.h}" aria-label="Hora a la que suena ${esc(r.n)}"></label><label class="rd" style="--c:${DR[r.d][1]};--t:${DR[r.d][2]}"><b>${r.d}</b><select data-a="rd" aria-label="Día de ${esc(r.n)}">${Object.keys(DR).map(k=>`<option value="${k}"${k===r.d?' selected':''}>${k} · ${DR[k][0].toLowerCase()}</option>`).join('')}</select></label></div>`).join('')}
+/* Abierta, el aviso de «Deshacer» va dentro: fuera de un diálogo no se puede tocar */
+$('#lib').onclick=()=>{$('#av').hidden=true;lb.append($('#av'));lb.showModal();$('#lr').scrollTop=0;lb.focus()};
+lb.addEventListener('close',()=>{$('#av').hidden=true;document.body.append($('#av'));if(pL)pintaL()});
+const sonara=(h,d)=>h?`Suena ${d==='H'?'cada día':'el '+DR[d][0].toLowerCase()} a las ${h}`:'';
+function apunta(x){const n=x.trim().replace(/\s+/g,' ');if(!n)return true;let f=3;while(E.ap.some(r=>r.f===f))f++;if(f>26){avisa('La libreta está llena: tacha algo antes');return false}manda('',{op:'apn',f,n,h:'',d:'H'});return true}
+const tacha=r=>{if(!reng(E,{f:r.f,v:r.n}))return;vib(15);manda('Hecha: '+(r.n||'el renglón'),{op:'aph',f:r.f,v:r.n},{op:'apn',f:r.f,n:r.n,h:r.h,d:r.d,hecha:1})};
+const enmienda=(r,c)=>{const n=c.n??r.n,a={};for(const k in c)if(c[k]!==r[k])a[k]=r[k];if(!Object.keys(a).length)return;const h=c.h??r.h,d=c.d??r.d;manda(('h'in a||'d'in a)&&sonara(h,d)||('h'in a?'Sin alarma':'n'in a?'Guardada':''),{op:'ape',f:r.f,v:r.n,c},{op:'ape',f:r.f,v:n,c:a})};
+lb.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===lb||b?.id==='lx')return lb.close();const a=b?.dataset.a,r=LI[+b?.closest('.rg')?.dataset.r];
+ if(a==='aph')tacha(r);else if(a==='rgf')renglon(r);
+ else if(a==='mq'){const[x,y]=E.mi||['',''];if(x||y)manda('Quitado el aviso «Mira tus tareas»',{op:'apm',c:{a:'',b:''}},{op:'apm',c:{a:x,b:y}});else avisa('No hay ninguna hora puesta')}});
+lb.addEventListener('change',e=>{const{a,m:k}=e.target.dataset,v=e.target.value;if(k){const x=E.mi?.[k==='a'?0:1]||'';e.target.blur();if(v!==x)manda(v?`«Mira tus tareas» suena cada día a las ${v}`:'Hora quitada',{op:'apm',c:{[k]:v}},{op:'apm',c:{[k]:x}})}
+ else if(a==='rh'||a==='rd'){const r=LI[+e.target.closest('.rg').dataset.r];e.target.blur();enmienda(r,a==='rh'?{h:v}:{d:v})}});
+apn.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing)return;e.preventDefault();if(!apn.value.trim())return apn.blur();if(apunta(apn.value)){apn.value='';apn.scrollIntoView({block:'nearest'})}});
+/* Al salir del renglón, lo escrito se queda, como en una celda. Se pinta un poco después, para no quitarle de debajo del dedo lo que toque */
+lb.addEventListener('focusout',e=>{if(e.target===apn&&apn.value.trim()){quieto=true;if(apunta(apn.value))apn.value='';quieto=false}if(pL)setTimeout(()=>{if(pL)pintaL()},150)});
+addEventListener('pagehide',()=>{if(apn.value.trim()&&apunta(apn.value))apn.value=''});
+function renglon(r){const d=$('#dl'),D=()=>Object.keys(DR).map(k=>`<button type="button" data-d="${k}" style="--c:${DR[k][1]};--t:${DR[k][2]}" aria-pressed="${k===RG.d}">${DR[k][0]}</button>`).join('');RG={r,d:r.d};
+ d.innerHTML=`<textarea class="c" id="rn" rows="1" aria-label="Qué" style="font-size:20px;font-weight:500">${esc(r.n)}</textarea><label class="l" for="rx">Alarma</label><input class="c" type="time" id="rx" value="${r.h}"><p class="l" style="margin-bottom:6px">Qué día suena</p><div class="ds">${D()}</div><div class="bo"><button class="pr" data-x="ok">Guardar cambios</button><button class="pr g2" data-x="no">Cerrar</button></div>`;
+ d.onclick=e=>{const b=e.target.closest('button');if(b?.dataset.d){RG.d=b.dataset.d;d.querySelector('.ds').innerHTML=D();return}
+  if(b?.dataset.x==='ok'){const n=$('#rn').value.trim().replace(/\s+/g,' '),h=$('#rx').value;d.close();if(!n)manda('Quitada: '+(r.n||'el renglón'),{op:'apq',f:r.f,v:r.n},{op:'apn',f:r.f,n:r.n,h:r.h,d:r.d});else enmienda(r,{n,h,d:RG.d})}
+  else if(b||e.target===d&&e.clientY<d.getBoundingClientRect().top)d.close()};d.showModal();d.focus()}
 
 /* === Leer un dato largo === */
 function lector(t){const d=$('#dd');$('#ddt').textContent=t.n;d.children[1].innerHTML=esc(t.d).replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);d.showModal();d.children[1].scrollTop=0;d.focus()}
