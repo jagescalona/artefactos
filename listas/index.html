@@ -99,10 +99,11 @@ button,input{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;ba
 .p{--c:var(--P);--t:#fff}.m{--c:var(--M);--t:#101820}
 .pas .nt{background:none;color:inherit}.pas .dn{color:var(--sub)}
 .mas{position:relative;z-index:1;font-size:16px;font-weight:600;text-align:start;padding:2px 6px;min-height:26px}
-#lado{display:grid;grid-template-rows:1.25fr 1fr 1fr;gap:5px}#lado>*{position:relative;display:grid;place-content:center;justify-items:center;gap:4px;font-size:18px;font-weight:700;line-height:1;text-align:center;text-decoration:none}
+/* Las pestañas no se mueven (Pepon, 29/12/2026): con el móvil de pie, Compra a la izquierda, el «+» en el sitio de Semanas y Niños a la derecha; aquí, tumbado, de abajo arriba */
+#lado{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));margin:-6px -6px -6px 0}#lado>*{position:relative;display:grid;place-content:center;justify-items:center;gap:4px;font-size:18px;font-weight:700;line-height:1;text-align:center;text-decoration:none}
 #lado a{background:var(--field);color:inherit}#lado button{background:var(--ink);color:var(--bg)}#lado svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
-<div id="sem" hidden><div id="dias"></div><div id="lado"><button data-a="lejos" id="bl"></button><a href="#compra"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 6h5l5 20h17l4-14H11"/><circle cx="16" cy="33" r="2"/><circle cx="29" cy="33" r="2"/></svg>Compra</a><a href="#ninos"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 5h23v30H9zM15 5v30M20 14h7M20 21h7"/></svg>Niños</a></div></div>
+<div id="sem" hidden><div id="dias"></div><div id="lado"><a href="#ninos"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 5h23v30H9zM15 5v30M20 14h7M20 21h7"/></svg>Niños</a><button data-a="lejos" id="bl"></button><a href="#compra"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 6h5l5 20h17l4-14H11"/><circle cx="16" cy="33" r="2"/><circle cx="29" cy="33" r="2"/></svg>Compra</a></div></div>
 
 <style>
 dialog{margin:auto auto 0;width:100%;max-width:600px;max-height:96%;border:0;border-top:6px solid var(--ink);padding:16px 16px 18px;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}
